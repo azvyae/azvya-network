@@ -24,7 +24,6 @@ let {
         class={cx(`${base}__link`, classes.link)}
         data-sveltekit-reload={item.reload ? "" : undefined}
         href={item.href}
-        title={item.description}
     >
         {#if link}
             {@render link(item)}
@@ -33,7 +32,7 @@ let {
         {/if}
     </a>
 {:else}
-    <span class={cx(`${base}__link`, classes.link)} title={item.description}>
+    <span class={cx(`${base}__link`, classes.link)}>
         {#if link}
             {@render link(item)}
         {:else}
