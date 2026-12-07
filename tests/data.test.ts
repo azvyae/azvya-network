@@ -90,7 +90,9 @@ describe("resolving links", () => {
             for (const link of productLinks({ lang: "en", origin })) {
                 const product = products.find((p) => p.id === link.id);
                 if (product?.status === "live") {
-                    expect(link.href).toBe(`${ORIGIN}${product.path}`);
+                    expect(link.href).toBe(
+                        `${ORIGIN}${product.localized ? "/en" : ""}${product.path}`,
+                    );
                     expect(link.reload).toBe(true);
                 } else expect(link.href).toBeNull();
             }
@@ -173,5 +175,16 @@ describe("network menu", () => {
             href: `${ORIGIN}/`,
             reload: true,
         });
+    });
+});
+
+describe("localized products", () => {
+    test("saitobench links to its page in the reader's language", () => {
+        for (const lang of langs) {
+            const link = productLinks({ lang }).find(
+                (l) => l.id === "saitobench",
+            );
+            expect(link?.href).toBe(`${ORIGIN}/${lang}/saitobench/`);
+        }
     });
 });

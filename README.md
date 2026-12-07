@@ -5,7 +5,7 @@ The header and footer every azvya.dev product shares, and the links behind them:
 | Product | Path | Repo |
 | --- | --- | --- |
 | studio | `https://azvya.dev/studio` | `azvyae/dotdev` |
-| saitobench | `https://azvya.dev/saitobench/` | `azvyae/saitobench` |
+| saitobench | `https://azvya.dev/en/saitobench/`, `https://azvya.dev/id/saitobench/` | `azvyae/saitobench` |
 | leancoding | `https://azvya.dev/leancoding/` (listed as "soon", no link) | — |
 
 ## Install
@@ -13,7 +13,7 @@ The header and footer every azvya.dev product shares, and the links behind them:
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.2.0
+bun add github:azvyae/azvya-network#v0.3.0
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).
@@ -63,7 +63,7 @@ Rules the components apply, so every product behaves the same:
 - The header ends its menus with the shared **azvya.dev** dropdown: the azvya.dev home as its card, then every product with its description.
 - The footer renders the brand column, the product's columns, then **Products**, **Contact** and **Legal**, then a base row starting with `© <year> azvya.dev`.
 - Dropdowns open on hover for a mouse and on click for touch and keyboard; Escape, a click outside, following a link or going back closes them. Under 62rem the menus fold into the toggle and an accordion panel.
-- Product links are always the full `https://azvya.dev/<path>` URL with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
+- Product links are always the full `https://azvya.dev/<path>` URL (a product marked `localized` gets the page's locale first: `/en/saitobench/`) with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
 - A product with `status: "soon"` renders as text with a `*__note` ("soon" / "segera"), never as a link.
 - The header is `position: fixed`: give the page's first section room for it (about 5.25rem).
 

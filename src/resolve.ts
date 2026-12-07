@@ -82,7 +82,14 @@ export function productLinks({
     return products.map((product) => ({
         current: product.id === current,
         description: product.description[lang],
-        href: product.status === "live" ? hrefOf(product.path) : null,
+        href:
+            product.status === "live"
+                ? hrefOf(
+                      product.localized
+                          ? `/${lang}${product.path}`
+                          : product.path,
+                  )
+                : null,
         id: product.id,
         label: product.name,
         note: product.status === "soon" ? ui.soon[lang] : undefined,

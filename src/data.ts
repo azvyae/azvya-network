@@ -16,6 +16,8 @@ export interface Product {
     name: string;
     /** Path under azvya.dev, starting with "/". */
     path: `/${string}`;
+    /** Pages sit under a locale prefix: the link goes to /<lang><path> in the page's language. */
+    localized?: boolean;
     /** "soon" is listed without a link until the product ships. */
     status: "live" | "soon";
     description: Text;
@@ -38,6 +40,7 @@ export const products: readonly Product[] = [
             id: "Benchmark open source framework web dengan beban dan mesin yang sama.",
         },
         id: "saitobench",
+        localized: true,
         name: "saitobench",
         path: "/saitobench/",
         status: "live",
