@@ -21,6 +21,10 @@
             "types": "./src/data.ts"
         },
         "./layout.css": "./src/layout.css",
+        "./locale": {
+            "default": "./src/locale.ts",
+            "types": "./src/locale.ts"
+        },
         "./NetworkFooter.svelte": {
             "default": "./src/NetworkFooter.svelte",
             "svelte": "./src/NetworkFooter.svelte",
@@ -48,5 +52,5 @@
     },
     "svelte": "./src/index.ts",
     "type": "module",
-    "version": "0.3.0"
+    "version": "0.4.0"
 }

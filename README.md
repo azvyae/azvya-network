@@ -13,7 +13,7 @@ The header and footer every azvya.dev product shares, and the links behind them:
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.3.0
+bun add github:azvyae/azvya-network#v0.4.0
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).
@@ -68,5 +68,7 @@ Rules the components apply, so every product behaves the same:
 - The header is `position: fixed`: give the page's first section room for it (about 5.25rem).
 
 Classes to style: `azn-header`, `__bar`, `__logo`, `__menus`, `__list`, `__item`, `__trigger` (button or link, `[aria-expanded]`), `__chevron`, `__panel`, `__featured`, `__featured-title`, `__featured-body`, `__column`, `__column-title`, `__links`, `__link`, `__label`, `__description`, `__note`, `__end`, `__toggle`, `__mobile`, `__section`, `__summary`, `__section-body`; `azn-footer`, `__inner`, `__brand`, `__column` (`data-group`), `__title`, `__links`, `__link`, `__label`, `__note`, `__base`, `__copyright`. Layout custom properties: `--azn-header-top`, `--azn-header-gap`, `--azn-panel-featured`, `--azn-panel-max`.
+
+`azvya-network/locale` holds the shared language cookie (`AZVYA_LOCALE`, host-wide on azvya.dev): `rememberLocale(lang)` when a visitor picks a language, `localeOf(request)` (cookie, then Accept-Language) where a product picks a language for an address without one. Products using Paraglide set `cookieName: LOCALE_COOKIE`.
 
 The data is exported too (`products`, `footerGroups`, `legalLinks`, `productLinks()`, `footerLinks()`, `networkMenu()`, `hrefOf()`), for sitemaps or a site that renders its own markup. `azvya-network/data` imports it without Svelte.
