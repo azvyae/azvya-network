@@ -73,7 +73,9 @@ export function hrefOf(href: string, origin: string = ORIGIN): string {
 
 /**
  * Products always link to the full https://azvya.dev URL: each one is its own app, so even from inside
- * azvya.dev a product is a full page load, never a client-side route.
+ * azvya.dev a product is a full page load, never a client-side route. A localized product links to its
+ * page in the reader's language when it is the current one; from anywhere else it links to its bare
+ * address, where azvya.dev picks the language the visitor last chose on any product (`localeOf`).
  */
 export function productLinks({
     current,
@@ -85,7 +87,7 @@ export function productLinks({
         href:
             product.status === "live"
                 ? hrefOf(
-                      product.localized
+                      product.localized && product.id === current
                           ? `/${lang}${product.path}`
                           : product.path,
                   )
