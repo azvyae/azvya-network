@@ -63,7 +63,7 @@ Rules the components apply, so every product behaves the same:
 - The header ends its menus with the shared **azvya.dev** dropdown: the azvya.dev home as its card, then every product with its description.
 - The footer renders the brand column, the product's columns, then **Products**, **Contact** and **Legal**, then a base row starting with `© <year> azvya.dev`.
 - Dropdowns open on hover for a mouse and on click for touch and keyboard; Escape, a click outside, following a link or going back closes them. Under 62rem the menus fold into the toggle and an accordion panel.
-- Product links are always the full `https://azvya.dev/<path>` URL (a product marked `localized` gets the page's locale first: `/en/saitobench/`) with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
+- Product links are always the full `https://azvya.dev/<path>` URL (a product marked `localized` gets the page's locale first on its own pages, `/en/saitobench/`, and its bare address everywhere else, where azvya.dev redirects by the shared language cookie) with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
 - A product with `status: "soon"` renders as text with a `*__note` ("soon" / "segera"), never as a link.
 - The header is `position: fixed`: give the page's first section room for it (about 5.25rem).
 
