@@ -1,0 +1,51 @@
+{
+    "description": "The azvya.dev network: product list, footer links and headless Svelte 5 nav and footer shared by every azvya.dev product.",
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.8",
+        "@types/bun": "^1.4.4",
+        "svelte": "^5.57.3",
+        "svelte-check": "^4.7.8",
+        "typescript": "~6.0.3"
+    },
+    "engines": {
+        "bun": ">=1.4"
+    },
+    "exports": {
+        ".": {
+            "default": "./src/index.ts",
+            "svelte": "./src/index.ts",
+            "types": "./src/index.ts"
+        },
+        "./data": {
+            "default": "./src/data.ts",
+            "types": "./src/data.ts"
+        },
+        "./NetworkFooter.svelte": {
+            "default": "./src/NetworkFooter.svelte",
+            "svelte": "./src/NetworkFooter.svelte",
+            "types": "./src/NetworkFooter.svelte"
+        },
+        "./NetworkNav.svelte": {
+            "default": "./src/NetworkNav.svelte",
+            "svelte": "./src/NetworkNav.svelte",
+            "types": "./src/NetworkNav.svelte"
+        }
+    },
+    "files": [
+        "src"
+    ],
+    "license": "MIT",
+    "name": "azvya-network",
+    "peerDependencies": {
+        "svelte": "^5.0.0"
+    },
+    "scripts": {
+        "check": "svelte-check --tsconfig ./tsconfig.json",
+        "format": "biome check --write",
+        "lint": "biome check",
+        "test": "bun test"
+    },
+    "svelte": "./src/index.ts",
+    "type": "module",
+    "version": "0.1.0"
+}
