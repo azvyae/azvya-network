@@ -1,6 +1,6 @@
 # azvya-network
 
-The links every azvya.dev product shares: the product list, the footer groups (products, contact, legal) and two headless Svelte 5 components that render them, `NetworkNav` and `NetworkFooter`. Each product keeps its own design system: the components ship markup only (stable `azn-*` classes and `data-*` attributes), no colours, fonts or CSS.
+The header and footer every azvya.dev product shares, and the links behind them: the product list, the footer groups (products, contact, legal) and two Svelte 5 components, `NetworkHeader` and `NetworkFooter`. Every product gets the same layout (a centred floating navbar with dropdown menus and a mobile panel, a multi-column footer with a base row) and keeps its own design system: the package ships markup, behaviour and structural CSS (`layout.css`), never colours, fonts or borders.
 
 | Product | Path | Repo |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The links every azvya.dev product shares: the product list, the footer groups (p
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.1.0
+bun add github:azvyae/azvya-network#v0.2.0
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).
@@ -22,79 +22,51 @@ The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it
 
 ```svelte
 <script lang="ts">
-import { NetworkFooter, NetworkNav } from "azvya-network";
+import "azvya-network/layout.css";
+import { type Menu, NetworkFooter, NetworkHeader } from "azvya-network";
+
+const menus: Menu[] = [
+    {
+        id: "method",
+        label: "Method",
+        featured: { href: "/", title: "The method", body: "How every number is made." },
+        columns: [{ id: "how", title: "How it works", links: [{ href: "/#setup", label: "The test box" }] }],
+    },
+    { id: "pricing", label: "Pricing", href: "/pricing" },
+];
 </script>
 
-<NetworkNav current="saitobench" lang="en" />
-…
-<NetworkFooter current="saitobench" lang="en" />
+<NetworkHeader current="saitobench" lang="en" {menus}>
+    {#snippet logo()}<a href="/">…</a>{/snippet}
+    {#snippet end()}<a class="cta" href="/compare/">Compare</a>{/snippet}
+    {#snippet mobileEnd()}…language switch…{/snippet}
+</NetworkHeader>
+<main>…</main>
+<NetworkFooter current="saitobench" lang="en" columns={[…]}>
+    {#snippet brand()}…logo and one line…{/snippet}
+    {#snippet base()}…language switch or credits…{/snippet}
+</NetworkFooter>
 ```
 
-Props shared by both:
+Menus and columns take resolved strings: each app builds hrefs and labels in its own language first. A `Menu` with `columns` is a dropdown (an optional `featured` card on the left, then the columns); with only `href` it is a plain link. Links (`MenuLink`) carry `href` (`null` renders text), `label`, optional `description`, `note`, `current` and `reload`.
+
+Props shared by both components:
 
 | Prop | Default | |
 | --- | --- | --- |
-| `current` | none | Product id rendering the page; its link gets `aria-current="true"` and its item `data-current`. |
-| `lang` | `"en"` | `"en"` or `"id"`. |
+| `current` | none | Product id rendering the page; its product link gets `aria-current="page"`. |
+| `lang` | `"en"` | `"en"` or `"id"`, for the shared labels. |
 | `origin` | `"https://azvya.dev"` | Where azvya.dev's own pages (home, legal) live. Leave it alone in every product. The azvya.dev app itself (dotdev) passes `""` so those links stay relative and route client-side. |
-| `class`, `classes` | none | Extra classes for the root and for each part (`home`, `group`, `title`, `list`, `item`, `link`, `note`), handy with Tailwind. |
-| `link` | label text | Snippet for each link's content, given the resolved link (`label`, `href`, `current`, `note`, …). |
-
-`NetworkNav` also takes `home` (snippet for the home link's content, e.g. a logo) and `showHome`. `NetworkFooter` also takes `title` (snippet for each group title). Your logo, copyright and credits stay outside the footer component.
 
 Rules the components apply, so every product behaves the same:
 
-- Product links are always the full `https://azvya.dev/<path>` URL with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load, even from azvya.dev.
-- A product with `status: "soon"` renders as text with a `azn-*__note` ("soon" / "segera"), never as a link.
-- Footer groups come in one order: products, contact, legal.
+- The header ends its menus with the shared **azvya.dev** dropdown: the azvya.dev home as its card, then every product with its description.
+- The footer renders the brand column, the product's columns, then **Products**, **Contact** and **Legal**, then a base row starting with `© <year> azvya.dev`.
+- Dropdowns open on hover for a mouse and on click for touch and keyboard; Escape, a click outside, following a link or going back closes them. Under 62rem the menus fold into the toggle and an accordion panel.
+- Product links are always the full `https://azvya.dev/<path>` URL with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
+- A product with `status: "soon"` renders as text with a `*__note` ("soon" / "segera"), never as a link.
+- The header is `position: fixed`: give the page's first section room for it (about 5.25rem).
 
-Markup, for styling:
+Classes to style: `azn-header`, `__bar`, `__logo`, `__menus`, `__list`, `__item`, `__trigger` (button or link, `[aria-expanded]`), `__chevron`, `__panel`, `__featured`, `__featured-title`, `__featured-body`, `__column`, `__column-title`, `__links`, `__link`, `__label`, `__description`, `__note`, `__end`, `__toggle`, `__mobile`, `__section`, `__summary`, `__section-body`; `azn-footer`, `__inner`, `__brand`, `__column` (`data-group`), `__title`, `__links`, `__link`, `__label`, `__note`, `__base`, `__copyright`. Layout custom properties: `--azn-header-top`, `--azn-header-gap`, `--azn-panel-featured`, `--azn-panel-max`.
 
-```html
-<nav class="azn-nav" data-azn="nav" aria-label="azvya.dev products">
-  <a class="azn-nav__home" href="https://azvya.dev/">azvya.dev</a>
-  <ul class="azn-nav__list">
-    <li class="azn-nav__item" data-product="saitobench" data-status="live" data-current>
-      <a class="azn-nav__link" aria-current="true" href="https://azvya.dev/saitobench/">saitobench</a>
-    </li>
-    <li class="azn-nav__item" data-product="leancoding" data-status="soon">
-      <span class="azn-nav__link">leancoding <span class="azn-nav__note">soon</span></span>
-    </li>
-  </ul>
-</nav>
-
-<nav class="azn-footer" data-azn="footer" aria-label="azvya.dev links">
-  <div class="azn-footer__group" data-group="legal">
-    <p class="azn-footer__title">Legal</p>
-    <ul class="azn-footer__list">
-      <li class="azn-footer__item" data-link="privacy"><a class="azn-footer__link" href="…">Privacy Policy</a></li>
-    </ul>
-  </div>
-</nav>
-```
-
-The data is exported too (`products`, `footerGroups`, `legalLinks`, `productLinks()`, `footerLinks()`, `hrefOf()`), for sitemaps, menus or a site that renders its own markup. `azvya-network/data` imports it without Svelte.
-
-## Adopting it
-
-- **saitobench** (`src/lib/site.ts`): replace the `azvya.dev` and `Legal` columns of `FOOTER_COLUMNS` with `<NetworkFooter current="saitobench" {lang} />` after its own columns, and add `<NetworkNav current="saitobench" {lang} />` in the masthead. Style `.azn-*` in its design system CSS (two inks, `--sb-red-press` for `[aria-current]`).
-- **studio** (dotdev, the azvya.dev app): already uses it with `current="studio" lang="id" origin=""`, styled with dotdev tokens through `classes` and the `link` snippet.
-- **leancoding**: when it ships, flip its `status` to `"live"` and give it a real description here, tag a release, then install the tag there with `current="leancoding"`.
-
-## Changing links and bumping the tag
-
-1. Edit `src/data.ts` (add a product to `productIds` and `products`, or a link to `footerGroups`). Every text needs `en` and `id`.
-2. `bun test` (data shape: unique ids, every link a path, https or mailto URL, EN and ID present) and `bun run lint`.
-3. Bump `version` in `package.json`, commit, then tag and push: `git tag v0.2.0 && git push --follow-tags`.
-4. In each app: `bun add github:azvyae/azvya-network#v0.2.0`, check the pages, ship.
-
-Copy rules: azvya.dev is a brand (never "kita", no person's name); Indonesian uses "kamu".
-
-## Develop
-
-```sh
-bun install
-bun test
-bun run lint      # biome
-bun run check     # svelte-check
-```
+The data is exported too (`products`, `footerGroups`, `legalLinks`, `productLinks()`, `footerLinks()`, `networkMenu()`, `hrefOf()`), for sitemaps or a site that renders its own markup. `azvya-network/data` imports it without Svelte.

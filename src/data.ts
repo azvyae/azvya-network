@@ -110,8 +110,14 @@ export const footerGroups: readonly LinkGroup[] = [
 
 /** Labels the components print around the links. */
 export const ui = {
-    footer: { en: "azvya.dev links", id: "Tautan azvya.dev" },
-    nav: { en: "azvya.dev products", id: "Produk azvya.dev" },
+    close: { en: "Close menu", id: "Tutup menu" },
+    footer: { en: "Footer", id: "Footer" },
+    main: { en: "Main", id: "Utama" },
+    menu: { en: "Open menu", id: "Buka menu" },
+    networkBody: {
+        en: "Every product azvya.dev builds and runs, each on its own path.",
+        id: "Semua produk yang dibuat dan dijalankan azvya.dev, masing-masing di path sendiri.",
+    },
     products: { en: "Products", id: "Produk" },
     soon: { en: "soon", id: "segera" },
 } satisfies Record<string, Text>;

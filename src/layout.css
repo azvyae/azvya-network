@@ -1,0 +1,245 @@
+/*
+ * azvya-network layout: the structure every product's header and footer share (position, grid, breakpoints,
+ * open and closed states). No colours, fonts, borders or radii: each product styles the azn-* classes in its
+ * own design system. Tune the structure with the custom properties below.
+ */
+
+.azn-header {
+    --azn-header-top: 0.75rem;
+    --azn-header-gap: 1.25rem;
+    --azn-panel-featured: 15rem;
+    --azn-panel-max: 46rem;
+
+    position: fixed;
+    inset: var(--azn-header-top) 0 auto;
+    z-index: 50;
+    display: grid;
+    justify-items: center;
+    padding-inline: 0.75rem;
+    pointer-events: none;
+}
+
+.azn-header__bar,
+.azn-header__mobile {
+    pointer-events: auto;
+}
+
+.azn-header__bar {
+    display: flex;
+    gap: var(--azn-header-gap);
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.azn-header__logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.azn-header__list {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.azn-header__item {
+    position: relative;
+}
+
+.azn-header__trigger {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.azn-header__chevron {
+    width: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+}
+
+.azn-header__trigger[aria-expanded="true"] .azn-header__chevron {
+    rotate: 180deg;
+}
+
+.azn-header__panel {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: 50%;
+    display: grid;
+    grid-template-columns: var(--azn-panel-featured) repeat(
+            auto-fit,
+            minmax(10rem, auto)
+        );
+    gap: 1rem;
+    width: max-content;
+    max-width: min(var(--azn-panel-max), 92vw);
+    translate: -50% 0;
+}
+
+/* Bridges the gap under the trigger so a hover menu doesn't close on the way down. */
+.azn-header__panel::before {
+    position: absolute;
+    inset: -1rem 0 100%;
+    content: "";
+}
+
+.azn-header__panel[hidden],
+.azn-header__mobile[hidden] {
+    display: none;
+}
+
+.azn-header__featured {
+    display: grid;
+    gap: 0.5rem;
+    align-content: end;
+    min-height: 9rem;
+    text-decoration: none;
+}
+
+.azn-header__column {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+}
+
+.azn-header__column-title,
+.azn-footer__title {
+    margin: 0;
+}
+
+.azn-header__links,
+.azn-footer__links {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.azn-header__link {
+    display: grid;
+    gap: 0.1rem;
+    text-decoration: none;
+}
+
+.azn-header__end {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.azn-header__toggle {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+}
+
+.azn-header__toggle svg {
+    width: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.azn-header__mobile {
+    display: grid;
+    gap: 0.75rem;
+    width: min(100%, 32rem);
+    max-height: calc(100dvh - 6rem);
+    margin-top: 0.5rem;
+    overflow: auto;
+}
+
+.azn-header__summary {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.azn-header__section-body {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.azn-header__section-body .azn-header__featured {
+    min-height: 0;
+}
+
+@media (max-width: 62rem) {
+    .azn-header__menus {
+        display: none;
+    }
+
+    .azn-header__bar {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .azn-header__toggle {
+        display: grid;
+    }
+}
+
+.azn-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1.6fr) repeat(
+            var(--azn-footer-columns, 4),
+            minmax(0, 1fr)
+        );
+    gap: 2.5rem 1.5rem;
+}
+
+.azn-footer__brand {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+}
+
+.azn-footer__links {
+    gap: 0.5rem;
+}
+
+.azn-footer__link {
+    text-decoration: none;
+}
+
+.azn-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.azn-footer__copyright {
+    margin: 0;
+}
+
+@media (max-width: 62rem) {
+    .azn-footer__inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .azn-footer__brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 26rem) {
+    .azn-footer__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

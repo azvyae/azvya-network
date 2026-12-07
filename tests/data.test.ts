@@ -8,7 +8,13 @@ import {
     products,
     ui,
 } from "../src/data.ts";
-import { footerLinks, homeLink, hrefOf, productLinks } from "../src/resolve.ts";
+import {
+    footerLinks,
+    homeLink,
+    hrefOf,
+    networkMenu,
+    productLinks,
+} from "../src/resolve.ts";
 
 const allLinks = footerGroups.flatMap((group) => group.links);
 
@@ -143,6 +149,29 @@ describe("resolving links", () => {
         expect(email).toMatchObject({
             href: "mailto:hi@azvya.dev",
             reload: false,
+        });
+    });
+});
+
+describe("network menu", () => {
+    test("is a dropdown with the azvya.dev home as its card and every product as links", () => {
+        const menu = networkMenu({ current: "studio", lang: "id", origin: "" });
+        expect(menu.label).toBe("azvya.dev");
+        expect(menu.featured).toMatchObject({ href: "/", reload: false });
+        expect(menu.columns?.[0]?.links.map((l) => l.label)).toEqual(
+            products.map((p) => p.name),
+        );
+        const studio = menu.columns?.[0]?.links.find(
+            (l) => l.label === "studio",
+        );
+        expect(studio?.current).toBe(true);
+    });
+
+    test("from a product, the home card is the full azvya.dev URL with a reload", () => {
+        const menu = networkMenu({ current: "saitobench", lang: "en" });
+        expect(menu.featured).toMatchObject({
+            href: `${ORIGIN}/`,
+            reload: true,
         });
     });
 });

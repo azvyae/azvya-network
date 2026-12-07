@@ -1,84 +1,71 @@
 <svelte:options runes />
 
 <!--
-    The azvya.dev footer links: products, contact and legal, in that order. Semantic markup only, no colours
-    or fonts; style the azn-footer* classes, pass `classes`, or override pieces with snippets. The site's own
-    lines (logo, copyright, credits) sit outside it.
+    The footer every azvya.dev product uses: the product's brand column, its own link columns, then the shared
+    Products, Contact and Legal columns, and a base row with the copyright and the product's own base content
+    (language switch, credits).
+
+    Markup only. Import azvya-network/layout.css for the structure, then style the azn-footer* classes in the
+    product's own design system.
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import type { NetworkClasses } from "./classes.ts";
-import { cx } from "./classes.ts";
 import { type Lang, type ProductId, ui } from "./data.ts";
-import NetworkLink from "./NetworkLink.svelte";
-import {
-    footerLinks,
-    type ResolvedGroup,
-    type ResolvedLink,
-} from "./resolve.ts";
+import MenuLinkItem from "./MenuLinkItem.svelte";
+import { footerLinks, type MenuColumn } from "./resolve.ts";
 
 let {
-    class: className = "",
-    classes = {},
+    base,
+    brand,
+    columns = [],
     current,
     lang = "en",
-    link,
     origin,
-    title,
 }: {
-    class?: string;
-    classes?: NetworkClasses;
+    /** Content after the copyright in the base row. */
+    base?: Snippet;
+    /** The first column: logo and a line about the product. */
+    brand?: Snippet;
+    /** The product's own columns, before the shared ones. */
+    columns?: MenuColumn[];
     /** The product rendering the footer; its link gets aria-current. */
     current?: ProductId;
     lang?: Lang;
-    /** Content of each link. */
-    link?: Snippet<[ResolvedLink]>;
     /** See ResolveOptions.origin. */
     origin?: string;
-    /** Content of each group title. */
-    title?: Snippet<[ResolvedGroup]>;
 } = $props();
 
-const groups = $derived(footerLinks({ current, lang, origin }));
+const all = $derived([...columns, ...footerLinks({ current, lang, origin })]);
+const year = new Date().getFullYear();
 </script>
 
-<nav
-    aria-label={ui.footer[lang]}
-    class={cx(
-        "azn-footer",
-        [className, classes.root].filter(Boolean).join(" "),
-    )}
-    data-azn="footer"
->
-    {#each groups as group (group.id)}
-        <div
-            class={cx("azn-footer__group", classes.group)}
-            data-group={group.id}
-        >
-            <p class={cx("azn-footer__title", classes.title)}>
-                {#if title}
-                    {@render title(group)}
-                {:else}
-                    {group.title}
-                {/if}
-            </p>
-            <ul class={cx("azn-footer__list", classes.list)}>
-                {#each group.links as item (item.id)}
-                    <li
-                        class={cx("azn-footer__item", classes.item)}
-                        data-current={item.current ? "" : undefined}
-                        data-link={item.id}
-                        data-status={item.status}
-                    >
-                        <NetworkLink
-                            base="azn-footer"
-                            {classes}
-                            {item}
-                            {link}
-                        />
-                    </li>
-                {/each}
-            </ul>
-        </div>
-    {/each}
-</nav>
+<footer class="azn-footer" data-azn="footer">
+    <div class="azn-footer__inner" style="--azn-footer-columns: {all.length}">
+        {#if brand}
+            <div class="azn-footer__brand">{@render brand()}</div>
+        {/if}
+        {#each all as column (column.id)}
+            <nav
+                aria-label={column.title}
+                class="azn-footer__column"
+                data-group={column.id}
+            >
+                <p class="azn-footer__title">{column.title}</p>
+                <ul class="azn-footer__links">
+                    {#each column.links as item, i (`${i}-${item.href}`)}
+                        <li>
+                            <MenuLinkItem
+                                base="azn-footer"
+                                item={{ ...item, description: undefined }}
+                            />
+                        </li>
+                    {/each}
+                </ul>
+            </nav>
+        {/each}
+    </div>
+    <div class="azn-footer__base">
+        <p class="azn-footer__copyright">© {year} azvya.dev</p>
+        {@render base?.()}
+    </div>
+</footer>

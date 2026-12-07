@@ -7,27 +7,51 @@ import {
     ui,
 } from "./data.ts";
 
-/** A link ready to render: href already resolved, label in the page's language. */
-export interface ResolvedLink {
-    id: string;
-    /** null for a product that hasn't shipped: render it as text, not a link. */
+/** One link in a menu or footer column, ready to render: href resolved, label in the page's language. */
+export interface MenuLink {
+    /** null renders the label as text, e.g. a product that hasn't shipped. */
     href: string | null;
     label: string;
+    /** Optional second line under the label (menus only). */
     description?: string;
-    /** Short status note, e.g. "soon" for a product that hasn't shipped. */
+    /** Short status note after the label, e.g. "soon". */
     note?: string;
-    current: boolean;
-    status: "live" | "soon";
+    /** Marks the link with aria-current="page". */
+    current?: boolean;
     /**
-     * True when the target is served by another app (another product, or the azvya.dev site seen from a
-     * product). SvelteKit must load it with a full page request, so the components add data-sveltekit-reload.
+     * True when another app serves the target (another product, or azvya.dev seen from a product). SvelteKit
+     * must load it with a full page request, so the components add data-sveltekit-reload.
      */
-    reload: boolean;
+    reload?: boolean;
 }
 
-export interface ResolvedGroup {
+export interface MenuColumn {
+    /** Stable key; also the footer column's data-group. */
     id: string;
     title: string;
+    links: MenuLink[];
+}
+
+/**
+ * One entry in the header's centre. With `columns` it is a dropdown (a featured card on the left, then the
+ * columns); with only `href` it is a plain link.
+ */
+export interface Menu {
+    id: string;
+    label: string;
+    href?: string;
+    reload?: boolean;
+    featured?: { href: string; title: string; body: string; reload?: boolean };
+    columns?: MenuColumn[];
+}
+
+/** A network link as the components render it, with its id and status for data attributes. */
+export interface ResolvedLink extends MenuLink {
+    id: string;
+    status: "live" | "soon";
+}
+
+export interface ResolvedGroup extends MenuColumn {
     links: ResolvedLink[];
 }
 
@@ -67,10 +91,9 @@ export function productLinks({
     }));
 }
 
-/** The azvya.dev home, the nav's first link. */
+/** The azvya.dev home. */
 export function homeLink({ origin = ORIGIN }: ResolveOptions): ResolvedLink {
     return {
-        current: false,
         href: hrefOf("/", origin),
         id: "home",
         label: "azvya.dev",
@@ -79,7 +102,29 @@ export function homeLink({ origin = ORIGIN }: ResolveOptions): ResolvedLink {
     };
 }
 
-/** Every footer group, products first. */
+/** The "azvya.dev" dropdown every header ends its menus with: the azvya.dev home and every product. */
+export function networkMenu(options: ResolveOptions): Menu {
+    const home = homeLink(options);
+    return {
+        columns: [
+            {
+                id: "products",
+                links: productLinks(options),
+                title: ui.products[options.lang],
+            },
+        ],
+        featured: {
+            body: ui.networkBody[options.lang],
+            href: home.href ?? "/",
+            reload: home.reload,
+            title: "azvya.dev",
+        },
+        id: "azvya-network",
+        label: "azvya.dev",
+    };
+}
+
+/** Every network footer group, products first, then contact and legal. */
 export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
     const { lang, origin = ORIGIN } = options;
     return [
@@ -91,7 +136,6 @@ export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
         ...footerGroups.map((group) => ({
             id: group.id,
             links: group.links.map((link) => ({
-                current: false,
                 href: hrefOf(link.href, origin),
                 id: link.id,
                 label: link.label[lang],
