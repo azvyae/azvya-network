@@ -35,8 +35,13 @@ test("the app starts one frame after the first paint, with the boot code unchang
 
 test("a page whose boot script changed shape fails the build instead of shipping without the app", () => {
     expect(() =>
-        deferHydration("<html><body><script>boot()</script></body></html>"),
+        deferHydration(
+            "<html><body><script>__sveltekit_x = {}; boot()</script></body></html>",
+        ),
     ).toThrow(/boot script changed shape/);
+    // A page rendered without the app (csr = false) has nothing to defer.
+    const noCsr = "<html><body><p>static</p></body></html>";
+    expect(deferHydration(noCsr)).toBe(noCsr);
     expect(deferHydration("<p>partial chunk</p>")).toBe("<p>partial chunk</p>");
 });
 

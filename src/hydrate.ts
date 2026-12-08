@@ -8,9 +8,14 @@
 const BOOT =
     /(<script(?: nonce="[^"]*")?>\s*\{[\s\S]*?const element = document\.currentScript\.parentElement;)([\s\S]*?)(\}\s*<\/script>)/;
 
-/** The page with SvelteKit's boot script deferred until after the first paint. Throws if the script isn't there. */
+/**
+ * The page with SvelteKit's boot script deferred until after the first paint. A page without one (`csr = false`)
+ * is returned as is; a boot script this doesn't recognise throws, so a SvelteKit upgrade fails tests and builds
+ * instead of shipping pages that never start.
+ */
 export function deferHydration(html: string): string {
-    if (!html.includes("</body>")) return html;
+    if (!html.includes("</body>") || !html.includes("__sveltekit_"))
+        return html;
     if (!BOOT.test(html))
         throw new Error(
             "deferHydration: SvelteKit's boot script changed shape; update azvya-network/hydrate",
