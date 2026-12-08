@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+    BRAND,
     footerGroups,
     langs,
     legalLinks,
@@ -38,9 +39,14 @@ describe("data shape", () => {
         }
     });
 
-    test("every product has a name and an EN and ID description", () => {
+    test("every product has a capitalised name and an EN and ID description", () => {
+        expect(products.map((p) => p.name)).toEqual([
+            "Dot Dev Studio",
+            "Saitobench",
+            "Lean Coding",
+        ]);
         for (const product of products) {
-            expect(product.name.trim()).not.toBe("");
+            expect(product.name).toMatch(/^[A-Z]/);
             expect(filled(product.description)).toBe(true);
         }
     });
@@ -154,15 +160,19 @@ describe("resolving links", () => {
 });
 
 describe("network menu", () => {
-    test("is a dropdown with the azvya.dev home as its card and every product as links", () => {
+    test("is a Products dropdown with the Azvya.dev home as its card and every product as links", () => {
         const menu = networkMenu({ current: "studio", lang: "id", origin: "" });
-        expect(menu.label).toBe("azvya.dev");
+        expect(menu.label).toBe("Produk");
+        expect(networkMenu({ current: "studio", lang: "en" }).label).toBe(
+            "Products",
+        );
+        expect(menu.featured?.title).toBe(BRAND);
         expect(menu.featured).toMatchObject({ href: "/", reload: false });
         expect(menu.columns?.[0]?.links.map((l) => l.label)).toEqual(
             products.map((p) => p.name),
         );
         const studio = menu.columns?.[0]?.links.find(
-            (l) => l.label === "studio",
+            (l) => l.label === "Dot Dev Studio",
         );
         expect(studio?.current).toBe(true);
     });

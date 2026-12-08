@@ -8,6 +8,9 @@ export type Text = Record<Lang, string>;
 /** Every product lives under this origin, each on its own path. */
 export const ORIGIN = "https://azvya.dev";
 
+/** The company name as people read it: capitalised, never "azvya.dev" in running text or menus. */
+export const BRAND = "Azvya.dev";
+
 export const productIds = ["studio", "saitobench", "leancoding"] as const;
 export type ProductId = (typeof productIds)[number];
 
@@ -30,7 +33,7 @@ export const products: readonly Product[] = [
             id: "Website, marketing, dan integrasi data buat bisnis kamu, dengan retainer bulanan.",
         },
         id: "studio",
-        name: "studio",
+        name: "Dot Dev Studio",
         path: "/studio",
         status: "live",
     },
@@ -41,7 +44,7 @@ export const products: readonly Product[] = [
         },
         id: "saitobench",
         localized: true,
-        name: "saitobench",
+        name: "Saitobench",
         path: "/saitobench/",
         status: "live",
     },
@@ -49,7 +52,7 @@ export const products: readonly Product[] = [
         // @todo Replace with the real one-line description before leancoding goes live.
         description: { en: "Coming soon.", id: "Segera hadir." },
         id: "leancoding",
-        name: "leancoding",
+        name: "Lean Coding",
         path: "/leancoding/",
         status: "soon",
     },
@@ -118,8 +121,8 @@ export const ui = {
     main: { en: "Main", id: "Utama" },
     menu: { en: "Open menu", id: "Buka menu" },
     networkBody: {
-        en: "Every product azvya.dev builds and runs, each on its own path.",
-        id: "Semua produk yang dibuat dan dijalankan azvya.dev, masing-masing di path sendiri.",
+        en: "Azvya.dev builds and runs its own products, each on its own path.",
+        id: "Produk buatan Azvya.dev sendiri, dibangun dan dijalankan langsung, masing-masing di path sendiri.",
     },
     products: { en: "Products", id: "Produk" },
     soon: { en: "soon", id: "segera" },

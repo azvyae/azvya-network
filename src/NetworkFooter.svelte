@@ -10,7 +10,7 @@
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import { type Lang, type ProductId, ui } from "./data.ts";
+import { BRAND, type Lang, type ProductId, ui } from "./data.ts";
 import MenuLinkItem from "./MenuLinkItem.svelte";
 import { footerLinks, type MenuColumn } from "./resolve.ts";
 
@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
         {/each}
     </div>
     <div class="azn-footer__base">
-        <p class="azn-footer__copyright">© {year} azvya.dev</p>
+        <p class="azn-footer__copyright">© {year} {BRAND}</p>
         {@render base?.()}
     </div>
 </footer>

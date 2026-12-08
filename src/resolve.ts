@@ -1,4 +1,5 @@
 import {
+    BRAND,
     footerGroups,
     type Lang,
     ORIGIN,
@@ -105,13 +106,13 @@ export function homeLink({ origin = ORIGIN }: ResolveOptions): ResolvedLink {
     return {
         href: hrefOf("/", origin),
         id: "home",
-        label: "azvya.dev",
+        label: BRAND,
         reload: origin !== "",
         status: "live",
     };
 }
 
-/** The "azvya.dev" dropdown every header ends its menus with: the azvya.dev home and every product. */
+/** The "Products" dropdown every header ends its menus with: the Azvya.dev home and every product. */
 export function networkMenu(options: ResolveOptions): Menu {
     const home = homeLink(options);
     return {
@@ -126,10 +127,10 @@ export function networkMenu(options: ResolveOptions): Menu {
             body: ui.networkBody[options.lang],
             href: home.href ?? "/",
             reload: home.reload,
-            title: "azvya.dev",
+            title: BRAND,
         },
         id: "azvya-network",
-        label: "azvya.dev",
+        label: ui.products[options.lang],
     };
 }
 
