@@ -20,6 +20,10 @@
             "default": "./src/data.ts",
             "types": "./src/data.ts"
         },
+        "./hydrate": {
+            "default": "./src/hydrate.ts",
+            "types": "./src/hydrate.ts"
+        },
         "./layout.css": "./src/layout.css",
         "./locale": {
             "default": "./src/locale.ts",
@@ -52,5 +56,5 @@
     },
     "svelte": "./src/index.ts",
     "type": "module",
-    "version": "0.5.0"
+    "version": "0.6.0"
 }
