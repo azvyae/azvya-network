@@ -1,6 +1,6 @@
 # azvya-network
 
-The header and footer every azvya.dev product shares, and the links behind them: the product list, the footer groups (products, contact, legal) and two Svelte 5 components, `NetworkHeader` and `NetworkFooter`. Every product gets the same layout (a centred floating navbar with dropdown menus and a mobile panel, a multi-column footer with a base row) and keeps its own design system: the package ships markup, behaviour and structural CSS (`layout.css`), never colours, fonts or borders.
+The header and footer every azvya.dev product shares, and the links behind them: the product list, the footer groups (products, contact, and the legal documents of the product on screen: every product has its own, and the Azvya.dev brand pages have their own privacy policy) and two Svelte 5 components, `NetworkHeader` and `NetworkFooter`. Every product gets the same layout (a centred floating navbar with dropdown menus and a mobile panel, a multi-column footer with a base row) and keeps its own design system: the package ships markup, behaviour and structural CSS (`layout.css`), never colours, fonts or borders.
 
 | Product | Path | Repo |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Props shared by both components:
 | --- | --- | --- |
 | `current` | none | Product id rendering the page; its product link gets `aria-current="page"`. |
 | `lang` | `"en"` | `"en"` or `"id"`, for the shared labels. |
-| `origin` | `"https://azvya.dev"` | Where azvya.dev's own pages (home, legal) live. Leave it alone in every product. The azvya.dev app itself (dotdev) passes `""` so those links stay relative and route client-side. |
+| `origin` | `"https://azvya.dev"` | Where azvya.dev's own pages (the brand home at /en and /id, its privacy policy) live. Leave it alone in every product. The azvya.dev app itself (dotdev) passes `""` so those links stay relative and route client-side. |
 
 Rules the components apply, so every product behaves the same:
 
@@ -74,4 +74,4 @@ Classes to style: `azn-header`, `__bar`, `__logo`, `__menus`, `__list`, `__item`
 
 `azvya-network/locale` holds the shared language cookie (`AZVYA_LOCALE`, host-wide on azvya.dev): `rememberLocale(lang)` when a visitor picks a language, `localeOf(request)` (cookie, then Accept-Language) where a product picks a language for an address without one. Products using Paraglide set `cookieName: LOCALE_COOKIE`.
 
-The data is exported too (`products`, `footerGroups`, `legalLinks`, `productLinks()`, `footerLinks()`, `networkMenu()`, `hrefOf()`), for sitemaps or a site that renders its own markup. `azvya-network/data` imports it without Svelte.
+The data is exported too (`products` with each one's `legal`, `brandLegal`, `footerGroups`, `legalOf()`, `productLinks()`, `footerLinks()`, `networkMenu()`, `hrefOf()`, `hrefIn()`), for sitemaps or a site that renders its own markup. `azvya-network/data` imports it without Svelte.

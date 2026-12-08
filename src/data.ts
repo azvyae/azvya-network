@@ -1,5 +1,7 @@
-// The azvya.dev network: every product, the footer link groups and the legal documents. This file is the only
-// place a product, footer link or legal page is added; each app picks the change up by bumping the tag it installs.
+// The azvya.dev network: every product, the footer link groups and each one's legal documents. This file is the
+// only place a product, footer link or legal page is added; each app picks the change up by bumping the tag it
+// installs. Every product is its own service with its own legal documents; Azvya.dev itself (the brand pages
+// at /en and /id) has its own privacy policy.
 
 export const langs = ["en", "id"] as const;
 export type Lang = (typeof langs)[number];
@@ -24,6 +26,8 @@ export interface Product {
     /** "soon" is listed without a link until the product ships. */
     status: "live" | "soon";
     description: Text;
+    /** The product's own legal documents, shown in the footer's Legal group on its pages. */
+    legal: readonly Link[];
 }
 
 export const products: readonly Product[] = [
@@ -33,16 +37,47 @@ export const products: readonly Product[] = [
             id: "Website, marketing, dan integrasi data buat bisnis kamu, dengan retainer bulanan.",
         },
         id: "studio",
+        legal: [
+            {
+                href: "/studio/kebijakan-privasi",
+                id: "privacy",
+                label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
+            },
+            {
+                href: "/studio/syarat-ketentuan",
+                id: "terms",
+                label: { en: "Terms of Service", id: "Syarat & Ketentuan" },
+            },
+            {
+                href: "/studio/perjanjian-pemrosesan-data",
+                id: "dpa",
+                label: {
+                    en: "Data Processing Agreement",
+                    id: "Perjanjian Pemrosesan Data",
+                },
+            },
+        ],
+        localized: true,
         name: "Dot Dev Studio",
         path: "/studio",
         status: "live",
     },
     {
         description: {
-            en: "An open source benchmark of web frameworks under the same load on the same small box.",
-            id: "Benchmark open source framework web dengan beban dan mesin yang sama.",
+            en: "Pick the tech stack for your vibe-coded app from web frameworks measured under the same load on the same small box.",
+            id: "Pilih tech stack buat app vibe coding kamu dari framework web yang diuji dengan beban dan mesin yang sama.",
         },
         id: "saitobench",
+        legal: [
+            {
+                href: {
+                    en: "/en/saitobench/privacy/",
+                    id: "/id/saitobench/privacy/",
+                },
+                id: "privacy",
+                label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
+            },
+        ],
         localized: true,
         name: "Saitobench",
         path: "/saitobench/",
@@ -52,6 +87,7 @@ export const products: readonly Product[] = [
         // @todo Replace with the real one-line description before leancoding goes live.
         description: { en: "Coming soon.", id: "Segera hadir." },
         id: "leancoding",
+        legal: [],
         name: "Lean Coding",
         path: "/leancoding/",
         status: "soon",
@@ -60,8 +96,8 @@ export const products: readonly Product[] = [
 
 export interface Link {
     id: string;
-    /** A path under azvya.dev ("/…"), or a full https: or mailto: URL. */
-    href: string;
+    /** A path under azvya.dev ("/…"), or a full https: or mailto: URL; one per language when they differ. */
+    href: string | Text;
     label: Text;
 }
 
@@ -73,28 +109,16 @@ export interface LinkGroup {
 
 export const EMAIL = "hi@azvya.dev";
 
-export const legalLinks: readonly Link[] = [
+/** Azvya.dev's own legal documents, for the brand pages at /en and /id. */
+export const brandLegal: readonly Link[] = [
     {
-        href: "/kebijakan-privasi",
+        href: { en: "/en/privacy-policy", id: "/id/kebijakan-privasi" },
         id: "privacy",
         label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
     },
-    {
-        href: "/syarat-ketentuan",
-        id: "terms",
-        label: { en: "Terms of Service", id: "Syarat & Ketentuan" },
-    },
-    {
-        href: "/perjanjian-pemrosesan-data",
-        id: "dpa",
-        label: {
-            en: "Data Processing Agreement",
-            id: "Perjanjian Pemrosesan Data",
-        },
-    },
 ];
 
-/** Footer groups after the product group, in order. */
+/** Footer groups between the product group and the legal group, in order. */
 export const footerGroups: readonly LinkGroup[] = [
     {
         id: "contact",
@@ -107,12 +131,9 @@ export const footerGroups: readonly LinkGroup[] = [
         ],
         title: { en: "Contact", id: "Kontak" },
     },
-    {
-        id: "legal",
-        links: legalLinks,
-        title: { en: "Legal", id: "Legal" },
-    },
 ];
+
+export const legalTitle: Text = { en: "Legal", id: "Legal" };
 
 /** Labels the components print around the links. */
 export const ui = {

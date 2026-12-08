@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import {
     BRAND,
+    brandLegal,
     footerGroups,
     langs,
-    legalLinks,
     ORIGIN,
     productIds,
     products,
@@ -12,12 +12,20 @@ import {
 import {
     footerLinks,
     homeLink,
+    hrefIn,
     hrefOf,
+    legalOf,
     networkMenu,
     productLinks,
 } from "../src/resolve.ts";
 
-const allLinks = footerGroups.flatMap((group) => group.links);
+const allLinks = [
+    ...footerGroups.flatMap((group) => group.links),
+    ...brandLegal,
+    ...products.flatMap((p) => p.legal),
+];
+const hrefs = (href: string | Record<string, string>) =>
+    typeof href === "string" ? [href] : langs.map((lang) => href[lang]);
 
 function filled(text: Record<string, string>) {
     return langs.every((lang) => (text[lang] ?? "").trim().length > 0);
@@ -51,16 +59,23 @@ describe("data shape", () => {
         }
     });
 
-    test("footer group and link ids are unique", () => {
-        const groups = ["products", ...footerGroups.map((g) => g.id)];
+    test("footer group ids are unique, and link ids are unique within a group", () => {
+        const groups = ["products", ...footerGroups.map((g) => g.id), "legal"];
         expect(new Set(groups).size).toBe(groups.length);
-        const ids = allLinks.map((l) => l.id);
-        expect(new Set(ids).size).toBe(ids.length);
+        for (const links of [
+            ...footerGroups.map((g) => g.links),
+            brandLegal,
+            ...products.map((p) => p.legal),
+        ]) {
+            const ids = links.map((l) => l.id);
+            expect(new Set(ids).size).toBe(ids.length);
+        }
     });
 
-    test("every link is a path, an https URL or a mailto", () => {
+    test("every link is a path, an https URL or a mailto, in every language", () => {
         for (const link of allLinks)
-            expect(link.href).toMatch(/^(\/[^/]|\/$|https:\/\/|mailto:)/);
+            for (const href of hrefs(link.href))
+                expect(href).toMatch(/^(\/[^/]|\/$|https:\/\/|mailto:)/);
     });
 
     test("every title, label and ui string is present in EN and ID", () => {
@@ -70,24 +85,32 @@ describe("data shape", () => {
         for (const text of Object.values(ui)) expect(filled(text)).toBe(true);
     });
 
-    test("the legal group lists the three legal documents", () => {
-        expect(legalLinks.map((l) => l.id)).toEqual([
-            "privacy",
-            "terms",
-            "dpa",
+    test("each product keeps its legal documents under its own path, the brand under /en and /id", () => {
+        for (const product of products)
+            for (const link of product.legal)
+                for (const href of hrefs(link.href))
+                    expect(href).toMatch(
+                        new RegExp(
+                            `^(/(en|id))?${product.path.replace(/\/$/, "")}/`,
+                        ),
+                    );
+        expect(
+            products.find((p) => p.id === "studio")?.legal.map((l) => l.id),
+        ).toEqual(["privacy", "terms", "dpa"]);
+        expect(brandLegal.map((l) => hrefIn(l.href, "id"))).toEqual([
+            "/id/kebijakan-privasi",
         ]);
-        expect(footerGroups.find((g) => g.id === "legal")?.links).toEqual(
-            legalLinks,
-        );
     });
 });
 
 describe("resolving links", () => {
     test("paths resolve against https://azvya.dev, full URLs stay", () => {
-        expect(hrefOf("/kebijakan-privasi")).toBe(
-            "https://azvya.dev/kebijakan-privasi",
+        expect(hrefOf("/id/kebijakan-privasi")).toBe(
+            "https://azvya.dev/id/kebijakan-privasi",
         );
-        expect(hrefOf("/kebijakan-privasi", "")).toBe("/kebijakan-privasi");
+        expect(hrefOf("/id/kebijakan-privasi", "")).toBe(
+            "/id/kebijakan-privasi",
+        );
         expect(hrefOf("mailto:hi@azvya.dev")).toBe("mailto:hi@azvya.dev");
     });
 
@@ -119,24 +142,37 @@ describe("resolving links", () => {
         }
     });
 
-    test("the azvya.dev app keeps its own pages relative and client-routed", () => {
+    test("the azvya.dev app keeps its own pages relative and client-routed, with the brand's legal documents", () => {
         expect(homeLink({ lang: "id", origin: "" })).toMatchObject({
-            href: "/",
+            href: "/id",
             reload: false,
         });
-        const legal = footerLinks({ lang: "id", origin: "" }).find(
+        const legal = footerLinks({ lang: "en", origin: "" }).find(
             (g) => g.id === "legal",
         );
         expect(legal?.links.map((l) => [l.href, l.reload])).toEqual([
-            ["/kebijakan-privasi", false],
-            ["/syarat-ketentuan", false],
-            ["/perjanjian-pemrosesan-data", false],
+            ["/en/privacy-policy", false],
         ]);
+        expect(legalOf()).toBe(brandLegal);
+    });
+
+    test("each product's footer shows its own legal documents, or none", () => {
+        const studio = footerLinks({ current: "studio", lang: "id" }).find(
+            (g) => g.id === "legal",
+        );
+        expect(studio?.links.map((l) => l.href)).toEqual([
+            "https://azvya.dev/studio/kebijakan-privasi",
+            "https://azvya.dev/studio/syarat-ketentuan",
+            "https://azvya.dev/studio/perjanjian-pemrosesan-data",
+        ]);
+        expect(
+            footerLinks({ current: "leancoding", lang: "en" }).map((g) => g.id),
+        ).toEqual(["products", "contact"]);
     });
 
     test("other products reach azvya.dev pages with a full page load", () => {
         expect(homeLink({ lang: "en" })).toMatchObject({
-            href: "https://azvya.dev/",
+            href: "https://azvya.dev/en",
             reload: true,
         });
         const groups = footerLinks({ current: "saitobench", lang: "en" });
@@ -146,11 +182,13 @@ describe("resolving links", () => {
             "legal",
         ]);
         const legal = groups.find((g) => g.id === "legal");
-        expect(legal?.links[0]).toMatchObject({
-            href: "https://azvya.dev/kebijakan-privasi",
-            label: "Privacy Policy",
-            reload: true,
-        });
+        expect(legal?.links).toEqual([
+            expect.objectContaining({
+                href: "https://azvya.dev/en/saitobench/privacy/",
+                label: "Privacy Policy",
+                reload: true,
+            }),
+        ]);
         const email = groups.find((g) => g.id === "contact")?.links[0];
         expect(email).toMatchObject({
             href: "mailto:hi@azvya.dev",
@@ -167,7 +205,7 @@ describe("network menu", () => {
             "Products",
         );
         expect(menu.featured?.title).toBe(BRAND);
-        expect(menu.featured).toMatchObject({ href: "/", reload: false });
+        expect(menu.featured).toMatchObject({ href: "/id", reload: false });
         expect(menu.columns?.[0]?.links.map((l) => l.label)).toEqual(
             products.map((p) => p.name),
         );
@@ -180,7 +218,7 @@ describe("network menu", () => {
     test("from a product, the home card is the full azvya.dev URL with a reload", () => {
         const menu = networkMenu({ current: "saitobench", lang: "en" });
         expect(menu.featured).toMatchObject({
-            href: `${ORIGIN}/`,
+            href: `${ORIGIN}/en`,
             reload: true,
         });
     });

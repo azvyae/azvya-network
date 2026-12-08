@@ -1,10 +1,14 @@
 import {
     BRAND,
+    brandLegal,
     footerGroups,
     type Lang,
+    type Link,
+    legalTitle,
     ORIGIN,
     type ProductId,
     products,
+    type Text,
     ui,
 } from "./data.ts";
 
@@ -72,6 +76,17 @@ export function hrefOf(href: string, origin: string = ORIGIN): string {
     return href.startsWith("/") ? `${origin}${href}` : href;
 }
 
+/** A link's href in one language. */
+export const hrefIn = (href: string | Text, lang: Lang): string =>
+    typeof href === "string" ? href : href[lang];
+
+/** The legal documents shown on a product's pages: its own, or Azvya.dev's on the brand pages. */
+export function legalOf(current?: ProductId): readonly Link[] {
+    return current
+        ? (products.find((p) => p.id === current)?.legal ?? [])
+        : brandLegal;
+}
+
 /**
  * Products always link to the full https://azvya.dev URL: each one is its own app, so even from inside
  * azvya.dev a product is a full page load, never a client-side route. A localized product links to its
@@ -101,10 +116,13 @@ export function productLinks({
     }));
 }
 
-/** The azvya.dev home. */
-export function homeLink({ origin = ORIGIN }: ResolveOptions): ResolvedLink {
+/** The Azvya.dev home, in the page's language. */
+export function homeLink({
+    lang,
+    origin = ORIGIN,
+}: ResolveOptions): ResolvedLink {
     return {
-        href: hrefOf("/", origin),
+        href: hrefOf(`/${lang}`, origin),
         id: "home",
         label: BRAND,
         reload: origin !== "",
@@ -134,9 +152,23 @@ export function networkMenu(options: ResolveOptions): Menu {
     };
 }
 
-/** Every network footer group, products first, then contact and legal. */
+/**
+ * Every network footer group: products, contact, then the legal documents of the product on screen (Azvya.dev's
+ * own on the brand pages). A product without legal documents has no legal group.
+ */
 export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
-    const { lang, origin = ORIGIN } = options;
+    const { current, lang, origin = ORIGIN } = options;
+    const resolve = (link: Link): ResolvedLink => {
+        const href = hrefIn(link.href, lang);
+        return {
+            href: hrefOf(href, origin),
+            id: link.id,
+            label: link.label[lang],
+            reload: href.startsWith("/") && origin !== "",
+            status: "live" as const,
+        };
+    };
+    const legal = legalOf(current);
     return [
         {
             id: "products",
@@ -145,14 +177,17 @@ export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
         },
         ...footerGroups.map((group) => ({
             id: group.id,
-            links: group.links.map((link) => ({
-                href: hrefOf(link.href, origin),
-                id: link.id,
-                label: link.label[lang],
-                reload: link.href.startsWith("/") && origin !== "",
-                status: "live" as const,
-            })),
+            links: group.links.map(resolve),
             title: group.title[lang],
         })),
+        ...(legal.length
+            ? [
+                  {
+                      id: "legal",
+                      links: legal.map(resolve),
+                      title: legalTitle[lang],
+                  },
+              ]
+            : []),
     ];
 }
