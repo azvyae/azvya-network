@@ -5,7 +5,7 @@ The header and footer every azvya.dev product shares, and the links behind them:
 | Product | Path | Repo |
 | --- | --- | --- |
 | Dot Dev Studio | `https://azvya.dev/studio` | `azvyae/dotdev` |
-| Saitobench | `https://azvya.dev/en/saitobench/`, `https://azvya.dev/id/saitobench/` | `azvyae/saitobench` |
+| Saitobench | `https://azvya.dev/saitobench/` (Indonesian), `https://azvya.dev/en/saitobench/` | `azvyae/saitobench` |
 | Lean Coding | `https://azvya.dev/leancoding/` (listed as "soon", no link) | — |
 
 ## Install
@@ -82,7 +82,7 @@ Props shared by both components:
 | --- | --- | --- |
 | `current` | none | Product id rendering the page; its product link gets `aria-current="page"`. |
 | `lang` | `"en"` | `"en"` or `"id"`, for the shared labels. |
-| `origin` | `"https://azvya.dev"` | Where azvya.dev's own pages (the brand home at /en and /id, its privacy policy) live. Leave it alone in every product. The azvya.dev app itself (dotdev) passes `""` so those links stay relative and route client-side. |
+| `origin` | `"https://azvya.dev"` | Where azvya.dev's own pages (the brand home at / and /en, its privacy policy) live. Leave it alone in every product. The azvya.dev app itself (dotdev) passes `""` so those links stay relative and route client-side. |
 
 Rules the components apply, so every product behaves the same:
 
@@ -90,7 +90,7 @@ Rules the components apply, so every product behaves the same:
 - Names are written as people read them, capitalised: `BRAND` (**Azvya.dev**) and the product names (**Dot Dev Studio**, **Saitobench**, **Lean Coding**), never lowercase.
 - The footer renders the brand column, the product's columns, then **Products**, **Contact** and **Legal**, then a base row starting with `© <year> Azvya.dev`.
 - Dropdowns open on hover for a mouse and on click for touch and keyboard; Escape, a click outside, following a link or going back closes them. Under 62rem the menus fold into the toggle and an accordion panel.
-- Product links are always the full `https://azvya.dev/<path>` URL (a product marked `localized` gets the page's locale first on its own pages, `/en/saitobench/`, and its bare address everywhere else, where azvya.dev redirects by the shared language cookie) with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
+- Product links are always the full `https://azvya.dev/<path>` URL (a product marked `localized` links to its page in the reader's language: its bare address in Indonesian, `/saitobench/`, and `/en` first in English, `/en/saitobench/`) with `data-sveltekit-reload`: each product is its own app, so moving between them is a full page load.
 - A product with `status: "soon"` renders as text with a `*__note` ("soon" / "segera"), never as a link.
 - The header is `position: fixed`: give the page's first section room for it (about 5.25rem).
 
@@ -98,6 +98,6 @@ Classes to style: `azn-header`, `__bar`, `__logo`, `__menus`, `__list`, `__item`
 
 `azvya-network/hydrate` has `deferHydration(html)`: in `transformPageChunk` (when `done`) it starts the app one frame after the first paint; pair it with `preload: ({ type }) => type === "css" || type === "font"`. It throws if SvelteKit's boot script changes shape, so a build fails instead of shipping pages that never start.
 
-`azvya-network/locale` holds the shared language cookie (`AZVYA_LOCALE`, host-wide on azvya.dev): `rememberLocale(lang)` when a visitor picks a language, `localeOf(request)` (cookie, then Accept-Language) where a product picks a language for an address without one. Products using Paraglide set `cookieName: LOCALE_COOKIE`.
+Every azvya.dev address is Indonesian without a prefix and English under `/en`: `localePath(path, lang)` builds one, `langOfPath(pathname)` reads one, and `/id/…` is an old address azvya.dev redirects for good to the bare one. `azvya-network/locale` also holds the shared language cookie (`AZVYA_LOCALE`, host-wide on azvya.dev): `rememberLocale(lang)` when a visitor picks a language, `localeOf(request)` (cookie, then Accept-Language) where a product picks a language for an address without one. Products using Paraglide set `cookieName: LOCALE_COOKIE`.
 
 The data is exported too (`products` with each one's `legal`, `brandLegal`, `footerGroups`, `legalOf()`, `productLinks()`, `footerLinks()`, `networkMenu()`, `hrefOf()`, `hrefIn()`), for sitemaps or a site that renders its own markup. `azvya-network/data` imports it without Svelte.

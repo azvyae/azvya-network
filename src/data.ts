@@ -1,11 +1,21 @@
 // The azvya.dev network: every product, the footer link groups and each one's legal documents. This file is the
 // only place a product, footer link or legal page is added; each app picks the change up by bumping the tag it
 // installs. Every product is its own service with its own legal documents; Azvya.dev itself (the brand pages
-// at /en and /id) has its own privacy policy.
+// at / and /en) has its own privacy policy. Indonesian pages carry no language prefix, English ones live under
+// /en (localePath).
 
 export const langs = ["en", "id"] as const;
 export type Lang = (typeof langs)[number];
 export type Text = Record<Lang, string>;
+
+/** The language a page without a prefix is in: Indonesian pages carry no /id, English ones live under /en. */
+export const DEFAULT_LANG: Lang = "id";
+
+/** A path in a language: "/studio" stays "/studio" in Indonesian and becomes "/en/studio" in English. */
+export function localePath(path: `/${string}`, lang: Lang): string {
+    if (lang === DEFAULT_LANG) return path;
+    return path === "/" ? `/${lang}` : `/${lang}${path}`;
+}
 
 /** Every product lives under this origin, each on its own path. */
 export const ORIGIN = "https://azvya.dev";
@@ -21,7 +31,7 @@ export interface Product {
     name: string;
     /** Path under azvya.dev, starting with "/". */
     path: `/${string}`;
-    /** Pages sit under a locale prefix: the link goes to /<lang><path> in the page's language. */
+    /** Pages exist in both languages: the link goes to <path> in Indonesian and /en<path> in English. */
     localized?: boolean;
     /** "soon" is listed without a link until the product ships. */
     status: "live" | "soon";
@@ -72,7 +82,7 @@ export const products: readonly Product[] = [
             {
                 href: {
                     en: "/en/saitobench/privacy/",
-                    id: "/id/saitobench/privacy/",
+                    id: "/saitobench/privacy/",
                 },
                 id: "privacy",
                 label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
@@ -111,10 +121,10 @@ export interface LinkGroup {
 
 export const EMAIL = "hi@azvya.dev";
 
-/** Azvya.dev's own legal documents, for the brand pages at /en and /id. */
+/** Azvya.dev's own legal documents, for the brand pages at / and /en. */
 export const brandLegal: readonly Link[] = [
     {
-        href: { en: "/en/privacy-policy", id: "/id/kebijakan-privasi" },
+        href: { en: "/en/privacy-policy", id: "/kebijakan-privasi" },
         id: "privacy",
         label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
     },

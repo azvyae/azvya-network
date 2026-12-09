@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
     LOCALE_COOKIE,
+    langOfPath,
     localeCookie,
     localeFromCookie,
     localeOf,
@@ -36,5 +37,15 @@ describe("shared locale cookie", () => {
         );
         expect(localeOf(req({}), "id")).toBe("id");
         expect(localeOf(req({ "accept-language": "de" }))).toBe("en");
+    });
+});
+
+describe("langOfPath", () => {
+    test("/en is English, every other address Indonesian", () => {
+        expect(langOfPath("/en")).toBe("en");
+        expect(langOfPath("/en/studio/kalkulator")).toBe("en");
+        expect(langOfPath("/")).toBe("id");
+        expect(langOfPath("/studio")).toBe("id");
+        expect(langOfPath("/entah")).toBe("id");
     });
 });
