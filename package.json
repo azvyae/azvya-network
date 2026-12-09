@@ -1,5 +1,5 @@
 {
-    "description": "The azvya.dev network: product list, footer links and the shared Svelte 5 header and footer layout every azvya.dev product uses.",
+    "description": "The azvya.dev network: product list, footer links, the shared Svelte 5 header and footer layout, and the Azvya.dev design system (brand.css and its components) every azvya.dev product uses.",
     "devDependencies": {
         "@biomejs/biome": "^2.6.8",
         "@types/bun": "^1.4.4",
@@ -16,6 +16,13 @@
             "svelte": "./src/index.ts",
             "types": "./src/index.ts"
         },
+        "./brand.css": "./src/brand/brand.css",
+        "./brand/*.svelte": {
+            "default": "./src/brand/*.svelte",
+            "svelte": "./src/brand/*.svelte",
+            "types": "./src/brand/*.svelte"
+        },
+        "./brand/network.css": "./src/brand/network.css",
         "./data": {
             "default": "./src/data.ts",
             "types": "./src/data.ts"
@@ -56,5 +63,5 @@
     },
     "svelte": "./src/index.ts",
     "type": "module",
-    "version": "0.8.0"
+    "version": "0.9.0"
 }

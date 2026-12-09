@@ -1,0 +1,245 @@
+/*
+ * The design system's look for the shared header and footer: import after azvya-network/layout.css (structure)
+ * and brand.css (tokens). Colours, type, borders and the stepped print-style hovers; unlayered on purpose, like
+ * layout.css, so source order decides.
+ */
+
+/* ---------- Header: paper bar, ink rule, print shadow ---------- */
+
+.azn-header__bar,
+.azn-header__panel,
+.azn-header__mobile {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-print);
+}
+
+.azn-header__bar {
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+}
+
+.az-nav-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+}
+
+.azn-header__trigger {
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    font: 700 14px / 1 var(--font-sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    transition:
+        color 0.12s steps(2),
+        background-color 0.12s steps(2);
+}
+
+.azn-header__trigger:hover,
+.azn-header__trigger[aria-expanded="true"] {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.azn-header__trigger:focus-visible,
+.azn-header__toggle:focus-visible,
+.azn-header__link:focus-visible,
+.azn-header__featured:focus-visible,
+.azn-header__summary:focus-visible,
+.azn-footer__link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.azn-header__chevron {
+    transition: rotate 0.12s steps(2);
+}
+
+.azn-header__panel {
+    padding: var(--space-4);
+}
+
+.azn-header__featured {
+    padding: var(--space-4);
+    color: var(--on-sky-deep);
+    background: var(--sky-deep);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    transition:
+        transform 0.12s steps(2),
+        box-shadow 0.12s steps(2);
+}
+
+.azn-header__featured:hover {
+    box-shadow: var(--shadow-print);
+    transform: translate(-2px, -2px);
+}
+
+.azn-header__featured-title {
+    font: 400 24px / 1.05 var(--font-display);
+    letter-spacing: -0.5px;
+}
+
+.azn-header__featured-body {
+    font: 400 14px / 1.45 var(--font-sans);
+}
+
+.azn-header__column-title,
+.azn-footer__title {
+    font: 700 11px / 1.2 var(--font-mono);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.azn-header__link {
+    padding: var(--space-2);
+    margin-inline: calc(var(--space-2) * -1);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.12s steps(2);
+}
+
+a.azn-header__link:hover {
+    background: var(--haze);
+}
+
+.azn-header__label {
+    font: 700 14px / 1.3 var(--font-sans);
+}
+
+.azn-header__description {
+    font: 400 13px / 1.4 var(--font-sans);
+    color: var(--ink-muted);
+}
+
+.azn-header__note,
+.azn-footer__note {
+    margin-left: var(--space-1);
+    font: 700 11px / 1 var(--font-mono);
+    color: var(--ink-muted);
+    text-transform: uppercase;
+}
+
+.azn-header__link[aria-current="page"] .azn-header__label {
+    color: var(--red-ink);
+}
+
+.azn-header__toggle {
+    color: var(--ink);
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+}
+
+.azn-header__mobile {
+    padding: var(--space-4);
+}
+
+.azn-header__section,
+.azn-header__mobile > a {
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--paper-deep);
+}
+
+.azn-header__summary {
+    padding-block: var(--space-2);
+    font: 800 18px / 1.2 var(--font-sans);
+    color: var(--ink);
+}
+
+/* ---------- Footer: paper, ink rule on top ---------- */
+
+.azn-footer {
+    padding: 0 var(--space-4) var(--space-6);
+    color: var(--ink);
+}
+
+.azn-footer__inner,
+.azn-footer__base {
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+.azn-footer__inner {
+    padding-top: var(--space-6);
+    border-top: 2px solid var(--rule);
+}
+
+.azn-footer__title {
+    margin-bottom: var(--space-3);
+}
+
+.azn-footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font: 400 14px / 1.3 var(--font-sans);
+    color: var(--ink);
+}
+
+.azn-footer__label {
+    background:
+        linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.16s steps(2);
+}
+
+a.azn-footer__link:hover,
+.azn-footer__link[aria-current="page"] {
+    color: var(--red-ink);
+}
+
+.azn-footer__column[data-group="contact"] .azn-footer__label {
+    font-weight: 700;
+}
+
+a.azn-footer__link:hover .azn-footer__label,
+a.azn-footer__link[aria-current="page"] .azn-footer__label {
+    background-size: 100% 2px;
+}
+
+.azn-footer__base {
+    padding-top: var(--space-5);
+    margin-top: var(--space-6);
+    font: 400 11px / 1.4 var(--font-mono);
+    color: var(--ink-muted);
+    border-top: 1px dashed var(--ink-muted);
+}
+
+.azn-footer__base p {
+    margin: 0;
+}
+
+/* The language switch: the only one on azvya.dev, so every page carries it at the foot */
+.az-footer-lang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.az-footer-lang a {
+    color: var(--ink);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+}
+
+.az-footer-lang a[aria-current="page"] {
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+    .azn-footer {
+        padding-inline: var(--space-6);
+    }
+}
+
+@media (max-width: 30rem) {
+    .az-nav-cta {
+        padding-inline: var(--space-3);
+    }
+}
