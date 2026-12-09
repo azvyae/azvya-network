@@ -5,6 +5,7 @@ import {
     type Lang,
     type Link,
     legalTitle,
+    localePath,
     ORIGIN,
     type ProductId,
     products,
@@ -89,9 +90,8 @@ export function legalOf(current?: ProductId): readonly Link[] {
 
 /**
  * Products always link to the full https://azvya.dev URL: each one is its own app, so even from inside
- * azvya.dev a product is a full page load, never a client-side route. A localized product links to its
- * page in the reader's language when it is the current one; from anywhere else it links to its bare
- * address, where azvya.dev picks the language the visitor last chose on any product (`localeOf`).
+ * azvya.dev a product is a full page load, never a client-side route. A localized product links to its page in
+ * the reader's language: its bare address in Indonesian, /en first in English (localePath).
  */
 export function productLinks({
     current,
@@ -103,8 +103,8 @@ export function productLinks({
         href:
             product.status === "live"
                 ? hrefOf(
-                      product.localized && product.id === current
-                          ? `/${lang}${product.path}`
+                      product.localized
+                          ? localePath(product.path, lang)
                           : product.path,
                   )
                 : null,
@@ -122,7 +122,7 @@ export function homeLink({
     origin = ORIGIN,
 }: ResolveOptions): ResolvedLink {
     return {
-        href: hrefOf(`/${lang}`, origin),
+        href: hrefOf(localePath("/", lang), origin),
         id: "home",
         label: BRAND,
         reload: origin !== "",

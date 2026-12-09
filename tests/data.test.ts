@@ -4,6 +4,7 @@ import {
     brandLegal,
     footerGroups,
     langs,
+    localePath,
     ORIGIN,
     productIds,
     products,
@@ -85,38 +86,36 @@ describe("data shape", () => {
         for (const text of Object.values(ui)) expect(filled(text)).toBe(true);
     });
 
-    test("each product keeps its legal documents under its own path, the brand under /en and /id", () => {
+    test("each product keeps its legal documents under its own path, the brand under / and /en", () => {
         for (const product of products)
             for (const link of product.legal)
                 for (const href of hrefs(link.href))
                     expect(href).toMatch(
                         new RegExp(
-                            `^(/(en|id))?${product.path.replace(/\/$/, "")}/`,
+                            `^(/en)?${product.path.replace(/\/$/, "")}/`,
                         ),
                     );
         expect(
             products.find((p) => p.id === "studio")?.legal.map((l) => l.id),
         ).toEqual(["privacy", "terms", "dpa"]);
         expect(brandLegal.map((l) => hrefIn(l.href, "id"))).toEqual([
-            "/id/kebijakan-privasi",
+            "/kebijakan-privasi",
         ]);
     });
 });
 
 describe("resolving links", () => {
     test("paths resolve against https://azvya.dev, full URLs stay", () => {
-        expect(hrefOf("/id/kebijakan-privasi")).toBe(
-            "https://azvya.dev/id/kebijakan-privasi",
+        expect(hrefOf("/kebijakan-privasi")).toBe(
+            "https://azvya.dev/kebijakan-privasi",
         );
-        expect(hrefOf("/id/kebijakan-privasi", "")).toBe(
-            "/id/kebijakan-privasi",
-        );
+        expect(hrefOf("/kebijakan-privasi", "")).toBe("/kebijakan-privasi");
         expect(hrefOf("mailto:hi@azvya.dev")).toBe("mailto:hi@azvya.dev");
     });
 
     test("products always link to the full URL and reload, from any origin", () => {
         for (const origin of [undefined, ""]) {
-            for (const link of productLinks({ lang: "en", origin })) {
+            for (const link of productLinks({ lang: "id", origin })) {
                 const product = products.find((p) => p.id === link.id);
                 if (product?.status === "live") {
                     expect(link.href).toBe(`${ORIGIN}${product.path}`);
@@ -144,7 +143,7 @@ describe("resolving links", () => {
 
     test("the azvya.dev app keeps its own pages relative and client-routed, with the brand's legal documents", () => {
         expect(homeLink({ lang: "id", origin: "" })).toMatchObject({
-            href: "/id",
+            href: "/",
             reload: false,
         });
         const legal = footerLinks({ lang: "en", origin: "" }).find(
@@ -205,7 +204,7 @@ describe("network menu", () => {
             "Products",
         );
         expect(menu.featured?.title).toBe(BRAND);
-        expect(menu.featured).toMatchObject({ href: "/id", reload: false });
+        expect(menu.featured).toMatchObject({ href: "/", reload: false });
         expect(menu.columns?.[0]?.links.map((l) => l.label)).toEqual(
             products.map((p) => p.name),
         );
@@ -225,19 +224,23 @@ describe("network menu", () => {
 });
 
 describe("localized products", () => {
-    test("inside saitobench its link keeps the reader's language", () => {
-        for (const lang of langs) {
-            const link = productLinks({ current: "saitobench", lang }).find(
-                (l) => l.id === "saitobench",
-            );
-            expect(link?.href).toBe(`${ORIGIN}/${lang}/saitobench/`);
+    test("link to their page in the reader's language: bare in Indonesian, /en first in English", () => {
+        for (const current of [undefined, "studio", "saitobench"] as const) {
+            const link = (lang: "en" | "id") =>
+                productLinks({ current, lang }).find(
+                    (l) => l.id === "saitobench",
+                )?.href;
+            expect(link("id")).toBe(`${ORIGIN}/saitobench/`);
+            expect(link("en")).toBe(`${ORIGIN}/en/saitobench/`);
         }
     });
 
-    test("from another product it links to the bare address, which follows the shared language cookie", () => {
-        const link = productLinks({ current: "studio", lang: "id" }).find(
-            (l) => l.id === "saitobench",
+    test("localePath leaves Indonesian bare and puts English under /en", () => {
+        expect(localePath("/", "id")).toBe("/");
+        expect(localePath("/", "en")).toBe("/en");
+        expect(localePath("/studio", "id")).toBe("/studio");
+        expect(localePath("/studio/kalkulator", "en")).toBe(
+            "/en/studio/kalkulator",
         );
-        expect(link?.href).toBe(`${ORIGIN}/saitobench/`);
     });
 });

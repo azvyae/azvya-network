@@ -2,7 +2,7 @@
 // host-wide cookie carries the choice: picking English on saitobench also means English on the next product.
 // Products that use Paraglide set `cookieName: LOCALE_COOKIE` so its runtime reads and writes the same cookie.
 
-import { type Lang, langs } from "./data.ts";
+import { DEFAULT_LANG, type Lang, langs } from "./data.ts";
 
 export const LOCALE_COOKIE = "AZVYA_LOCALE";
 
@@ -11,6 +11,12 @@ export const LOCALE_COOKIE_MAX_AGE = 34_560_000;
 
 export function isLang(value: unknown): value is Lang {
     return langs.includes(value as Lang);
+}
+
+/** The language of a page address: /en and /en/… are English, every other address is Indonesian (no prefix). */
+export function langOfPath(pathname: string): Lang {
+    const first = pathname.split("/")[1];
+    return isLang(first) && first !== DEFAULT_LANG ? first : DEFAULT_LANG;
 }
 
 /** The Set-Cookie / document.cookie value that stores a language for every product. */
