@@ -1,6 +1,6 @@
 # azvya-network
 
-The header and footer every azvya.dev product shares, and the links behind them: the product list, the footer groups (products, contact, and the legal documents of the product on screen: every product has its own, and the Azvya.dev brand pages have their own privacy policy) and two Svelte 5 components, `NetworkHeader` and `NetworkFooter`. Every product gets the same layout (a centred floating navbar with dropdown menus and a mobile panel, a multi-column footer with a base row) and keeps its own design system: the package ships markup, behaviour and structural CSS (`layout.css`), never colours, fonts or borders.
+The header and footer every azvya.dev product shares, and the links behind them: the product list, the footer groups (products, contact, and the legal documents of the product on screen: every product has its own, and the Azvya.dev brand pages have their own privacy policy) and two Svelte 5 components, `NetworkHeader` and `NetworkFooter`. Every product gets the same layout (a centred floating navbar with dropdown menus and a mobile panel, a multi-column footer with a base row) and, since v0.9.0, the same design system: the Azvya.dev print-poster look (Paper theme, Archivo Black, Archivo and Space Mono, the red balloon), shipped as `brand.css`, the header and footer skin `brand/network.css` and its Svelte components under `brand/`.
 
 | Product | Path | Repo |
 | --- | --- | --- |
@@ -13,10 +13,36 @@ The header and footer every azvya.dev product shares, and the links behind them:
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.6.1
+bun add github:azvyae/azvya-network#v0.9.0
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).
+
+## Design system
+
+One look for every product (azvya.dev, Dot Dev Studio, Saitobench, Lean Coding). In the app's Tailwind 4 entry:
+
+```css
+@import "tailwindcss";
+@source "../node_modules/azvya-network/src";
+@import "./lib/styles/fonts.css"; /* the app's own @font-face rules and files */
+@import "azvya-network/brand.css";
+@import "azvya-network/layout.css";
+@import "azvya-network/brand/network.css";
+```
+
+`@source` lets Tailwind see the utility classes the components use. Fonts stay with each app (self-hosted, preloaded, under the app's own path): Archivo Black 400, Archivo 400/700/800 and Space Mono 400/700, with the families `brand.css` names. Components, imported one by one:
+
+| Component | |
+| --- | --- |
+| `azvya-network/brand/wordmark.svelte` | The Azvya.dev wordmark, outlined, the balloon as the dot. |
+| `brand/button.svelte` | `.az-btn`: primary, `sky`, `ghost`; `size="sm"`. |
+| `brand/balloon.svelte`, `brand/balloon-string.svelte` | Balloon dots, red always the biggest, max three per frame. |
+| `brand/starburst.svelte`, `brand/tag.svelte` | Seal (max 2 short words) and mono label. |
+| `brand/ticker.svelte`, `brand/tracklist.svelte` | Tape band and CD-sleeve tracklist (`data-ticker`, `data-track-row` for the app's motion). |
+| `brand/poster-meta.svelte`, `brand/disc.svelte`, `brand/crop-marks.svelte`, `brand/barcode.svelte` | Poster credits, the CD (`caption`), crop marks, decorative barcode. |
+
+Motion stays in each app (GSAP, stepped at 12fps, skipped under reduced motion); the components only carry the `data-*` hooks.
 
 ## Use
 

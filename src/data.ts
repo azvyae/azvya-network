@@ -33,8 +33,8 @@ export interface Product {
 export const products: readonly Product[] = [
     {
         description: {
-            en: "Websites, marketing and data integration for your business, on a monthly retainer.",
-            id: "Website, marketing, dan integrasi data buat bisnis kamu, dengan retainer bulanan.",
+            en: "Your website, marketing, go-to-market and MVP handled every month, for founders with no hours left for them.",
+            id: "Website, marketing, go-to-market, sampai MVP dikerjain tiap bulan, buat founder yang ga punya jam buat ngurusinnya.",
         },
         id: "studio",
         legal: [
@@ -64,8 +64,8 @@ export const products: readonly Product[] = [
     },
     {
         description: {
-            en: "Pick the tech stack for your vibe-coded app from web frameworks measured under the same load on the same small box.",
-            id: "Pilih tech stack buat app vibe coding kamu dari framework web yang diuji dengan beban dan mesin yang sama.",
+            en: "Pick the technology for your app from open benchmark numbers, before your AI agent writes the first line.",
+            id: "Pilih teknologi buat app kamu dari angka benchmark yang terbuka, sebelum agent AI kamu nulis baris pertama.",
         },
         id: "saitobench",
         legal: [
@@ -84,8 +84,10 @@ export const products: readonly Product[] = [
         status: "live",
     },
     {
-        // @todo Replace with the real one-line description before leancoding goes live.
-        description: { en: "Coming soon.", id: "Segera hadir." },
+        description: {
+            en: "The basics and fundamentals of code, learned fast, so you understand what your AI agent writes.",
+            id: "Dasar dan fundamental coding, dipelajari cepat, biar kamu ngerti apa yang ditulis agent AI kamu.",
+        },
         id: "leancoding",
         legal: [],
         name: "Lean Coding",
@@ -142,8 +144,8 @@ export const ui = {
     main: { en: "Main", id: "Utama" },
     menu: { en: "Open menu", id: "Buka menu" },
     networkBody: {
-        en: "Azvya.dev builds and runs its own products, each on its own path.",
-        id: "Produk buatan Azvya.dev sendiri, dibangun dan dijalankan langsung, masing-masing di path sendiri.",
+        en: "Products for founders who already have AI and still run short on time. Azvya.dev builds and runs each one.",
+        id: "Produk buat founder yang udah pakai AI tapi masih kekurangan waktu. Azvya.dev bikin dan ngejalanin semuanya sendiri.",
     },
     products: { en: "Products", id: "Produk" },
     soon: { en: "soon", id: "segera" },

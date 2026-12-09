@@ -1,0 +1,843 @@
+/*
+ * The Azvya.dev design system, shared by every azvya.dev product: tokens, Tailwind 4 theme and type utilities,
+ * and the az-* components. Import it from the app's Tailwind entry after `@import "tailwindcss"`, with
+ * `@source` pointing at this package so the components' utility classes are generated (README).
+ * Source: https://claude.ai/artifact/8mMKJVdbe1GmT38byZEztd (tokens.json v1).
+ * Light (Paper) only. Never hardcode colors: use these tokens or their Tailwind names (bg-paper, text-ink, ...).
+ * Fonts are the app's own: Archivo Black, Archivo (400, 700, 800) and Space Mono (400, 700), self-hosted.
+ */
+:root {
+    --paper: #ece4d2;
+    --paper-deep: #ddd2bb;
+    --haze: #cfd8bd;
+    --ink: #1c1915;
+    --ink-muted: #5b5248;
+    --red: #cf3427;
+    --red-ink: #a8281d;
+    --on-red: #ece4d2;
+    --sky: #6f9fd2;
+    --sky-deep: #33649c;
+    --on-sky-deep: #ece4d2;
+    --balloon-gold: #c8972f;
+    --balloon-green: #2e7a55;
+    --balloon-mauve: #8b6c7e;
+    --rule: #1c1915;
+    --focus: #33649c;
+    --shadow-print: 4px 4px 0 #1c1915;
+    color-scheme: light;
+}
+
+:root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 40px;
+    --space-7: 64px;
+    --space-8: 96px;
+    --radius-0: 0;
+    --radius-sm: 3px;
+    --radius-pill: 999px;
+
+    /* shadcn-svelte semantic aliases, so registry components pick up the brand. */
+    --radius: var(--radius-sm);
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: var(--paper-deep);
+    --card-foreground: var(--ink);
+    --popover: var(--paper-deep);
+    --popover-foreground: var(--ink);
+    --primary: var(--red-ink);
+    --primary-foreground: var(--on-red);
+    --secondary: var(--sky-deep);
+    --secondary-foreground: var(--on-sky-deep);
+    --muted: var(--paper-deep);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--haze);
+    --accent-foreground: var(--ink);
+    --destructive: var(--red-ink);
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--focus);
+}
+
+@theme inline {
+    --font-display:
+        "Archivo Black", "Archivo Black Fallback", "Arial Black", sans-serif;
+    --font-sans:
+        "Archivo", "Archivo Fallback", "Helvetica Neue", Arial, sans-serif;
+    --font-mono:
+        "Space Mono", "Space Mono Fallback", ui-monospace, Menlo, monospace;
+
+    --color-paper: var(--paper);
+    --color-paper-deep: var(--paper-deep);
+    --color-haze: var(--haze);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-red: var(--red);
+    --color-red-ink: var(--red-ink);
+    --color-on-red: var(--on-red);
+    --color-sky: var(--sky);
+    --color-sky-deep: var(--sky-deep);
+    --color-on-sky-deep: var(--on-sky-deep);
+    --color-balloon-gold: var(--balloon-gold);
+    --color-balloon-green: var(--balloon-green);
+    --color-balloon-mauve: var(--balloon-mauve);
+    --color-rule: var(--rule);
+    --color-focus: var(--focus);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Spacing tokens by name (p-space-5 = 24px); the numeric Tailwind scale stays untouched. */
+    --spacing-space-1: var(--space-1);
+    --spacing-space-2: var(--space-2);
+    --spacing-space-3: var(--space-3);
+    --spacing-space-4: var(--space-4);
+    --spacing-space-5: var(--space-5);
+    --spacing-space-6: var(--space-6);
+    --spacing-space-7: var(--space-7);
+    --spacing-space-8: var(--space-8);
+
+    --radius-0: var(--radius-0);
+    --radius-sm: var(--radius-sm);
+    --radius-pill: var(--radius-pill);
+    --shadow-print: var(--shadow-print);
+}
+
+/* Type styles from tokens.json, fluid where the web needs it (poster-m is the mobile hero size). */
+@utility poster-xl {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 13vw, 160px);
+    font-weight: 400;
+    line-height: 0.86;
+    text-transform: uppercase;
+    letter-spacing: clamp(-4px, -0.025em, -1px);
+}
+@utility poster-l {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 400;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: clamp(-2px, -0.02em, -1px);
+}
+@utility poster-m {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+@utility album-title {
+    font-family: var(--font-sans);
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: lowercase;
+    letter-spacing: -0.03em;
+}
+@utility album-sub {
+    font-family: var(--font-sans);
+    font-size: clamp(22px, 3.4vw, 28px);
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: lowercase;
+    letter-spacing: -0.5px;
+}
+@utility heading {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+@utility body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+@utility body-s {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+@utility meta {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+@utility meta-s {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-padding-top: var(--space-4);
+    }
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        color: var(--ink);
+        background: var(--paper);
+    }
+    :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+    ::selection {
+        color: #1c1915;
+        background: var(--balloon-gold);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+/*
+ * Components, ported from the design system's components/bundle.css. Class names stay `az-*`
+ * so the Svelte components in ./ (azvya-network/brand/*.svelte) read like the design system's previews.
+ */
+@layer components {
+    /* Film grain: scan/print noise on top of a block. */
+    .az-grain {
+        position: relative;
+        isolation: isolate;
+    }
+    .az-grain::after {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        content: "";
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+        opacity: 0.32;
+    }
+
+    /* Photo slot: retro-graded skies, the photo itself is a responsive <picture>. */
+    .az-sky {
+        position: relative;
+        overflow: hidden;
+        background-color: #6f9fd2;
+    }
+    .az-sky--haze {
+        background-color: #cfd8bd;
+    }
+    .az-sky--balloons {
+        background-color: #5fa7b5;
+    }
+    .az-sky--wires {
+        background-color: #7fa3bf;
+    }
+    .az-photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.8) contrast(1.05) sepia(0.12);
+    }
+
+    /* Balloon dot, sized with --b. */
+    .az-balloon {
+        --b: 40px;
+        position: relative;
+        display: inline-block;
+        flex: none;
+        width: var(--b);
+        height: var(--b);
+        aspect-ratio: 1 / 1;
+        background: var(--red);
+        border-radius: 999px;
+    }
+    .az-balloon::before {
+        position: absolute;
+        top: 18%;
+        left: 14%;
+        width: 28%;
+        height: 16%;
+        content: "";
+        background: rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        transform: rotate(-40deg);
+    }
+    .az-balloon--gold {
+        background: var(--balloon-gold);
+    }
+    .az-balloon--green {
+        background: var(--balloon-green);
+    }
+    .az-balloon--mauve {
+        background: var(--balloon-mauve);
+    }
+
+    /* Button: print corner, stepped jump with the hard shadow. */
+    .az-btn {
+        display: inline-flex;
+        gap: var(--space-2);
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: var(--space-3) var(--space-5);
+        font: 700 15px / 1 var(--font-sans);
+        color: var(--on-red);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        background: var(--red-ink);
+        border: 2px solid var(--ink);
+        border-radius: var(--radius-sm);
+        transition:
+            transform 0.12s steps(2),
+            box-shadow 0.12s steps(2);
+    }
+    .az-btn:hover {
+        box-shadow: var(--shadow-print);
+        transform: translate(-2px, -2px);
+    }
+    .az-btn:active {
+        box-shadow: none;
+        transform: translate(0, 0);
+    }
+    .az-btn:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+    .az-btn--sm {
+        min-height: 40px;
+        padding: var(--space-2) var(--space-4);
+        font-size: 14px;
+    }
+    .az-btn--ghost {
+        color: var(--ink);
+        background: transparent;
+    }
+    .az-btn--sky {
+        color: var(--on-sky-deep);
+        background: var(--sky-deep);
+    }
+    .az-btn[disabled],
+    .az-btn[aria-disabled="true"] {
+        cursor: not-allowed;
+        box-shadow: none;
+        opacity: 0.45;
+        transform: none;
+    }
+
+    /* Tag / chip. */
+    .az-tag {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        padding: 6px 10px;
+        font: 700 12px / 1 var(--font-mono);
+        color: var(--ink);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border: 1.5px solid var(--ink);
+        border-radius: var(--radius-sm);
+    }
+    .az-tag .dot {
+        width: 9px;
+        height: 9px;
+        background: var(--red);
+        border-radius: 999px;
+    }
+    .az-tag--fill {
+        color: var(--paper);
+        background: var(--ink);
+    }
+
+    /* Poster metadata row (Title - / Date - …). */
+    .az-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3) var(--space-6);
+        margin: 0;
+    }
+    .az-meta dt {
+        margin: 0 0 2px;
+        font: 700 13px / 1.2 var(--font-sans);
+    }
+    .az-meta dd {
+        margin: 0;
+        font: 400 12px / 1.2 var(--font-mono);
+        color: var(--ink-muted);
+    }
+
+    /* Sticker: starburst seal and price tag. */
+    .az-star {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 132px;
+        height: 132px;
+        aspect-ratio: 1 / 1;
+        font: 400 15px / 1.05 var(--font-display);
+        color: var(--paper);
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        word-break: keep-all;
+        overflow-wrap: normal;
+        background: var(--ink);
+        clip-path: polygon(
+            50% 0%,
+            56.6% 8.5%,
+            65.5% 2.4%,
+            69.1% 12.6%,
+            79.4% 9.5%,
+            79.7% 20.3%,
+            90.5% 20.6%,
+            87.4% 30.9%,
+            97.6% 34.5%,
+            91.5% 43.4%,
+            100% 50%,
+            91.5% 56.6%,
+            97.6% 65.5%,
+            87.4% 69.1%,
+            90.5% 79.4%,
+            79.7% 79.7%,
+            79.4% 90.5%,
+            69.1% 87.4%,
+            65.5% 97.6%,
+            56.6% 91.5%,
+            50% 100%,
+            43.4% 91.5%,
+            34.5% 97.6%,
+            30.9% 87.4%,
+            20.6% 90.5%,
+            20.3% 79.7%,
+            9.5% 79.4%,
+            12.6% 69.1%,
+            2.4% 65.5%,
+            8.5% 56.6%,
+            0% 50%,
+            8.5% 43.4%,
+            2.4% 34.5%,
+            12.6% 30.9%,
+            9.5% 20.6%,
+            20.3% 20.3%,
+            20.6% 9.5%,
+            30.9% 12.6%,
+            34.5% 2.4%,
+            43.4% 8.5%
+        );
+    }
+    .az-star--red {
+        color: var(--paper);
+        background: var(--red);
+    }
+    .az-star--gold {
+        color: #1c1915;
+        background: var(--balloon-gold);
+    }
+    .az-pricetag {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45em 0.9em 0.5em;
+        font: 400 18px / 1.15 var(--font-display);
+        color: #1c1915;
+        white-space: nowrap;
+        background: var(--balloon-gold);
+        border: 2px solid #1c1915;
+        border-radius: 999px;
+        box-shadow: var(--shadow-print);
+        transform: rotate(-5deg);
+    }
+
+    /* Barcode: decoration only, never implies it scans. */
+    .az-barcode {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 6px 10px 3px;
+        background: #fff;
+    }
+    .az-barcode .bars {
+        width: 190px;
+        height: 42px;
+        background: repeating-linear-gradient(
+            90deg,
+            #111 0 2px,
+            transparent 2px 3px,
+            #111 3px 4px,
+            transparent 4px 7px,
+            #111 7px 10px,
+            transparent 10px 11px,
+            #111 11px 12px,
+            transparent 12px 15px
+        );
+    }
+    .az-barcode small {
+        font: 400 9px / 1.4 var(--font-mono);
+        color: #111;
+        letter-spacing: 0.08em;
+    }
+
+    /* Pricing card: one package as an album track. */
+    .az-price {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-5);
+        background: var(--paper-deep);
+        border: 2px solid var(--ink);
+    }
+    .az-price__track {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font: 700 12px / 1 var(--font-mono);
+        color: var(--ink-muted);
+        letter-spacing: 0.06em;
+    }
+    .az-price__name {
+        margin: 0;
+        font: 800 34px / 1 var(--font-sans);
+        text-transform: lowercase;
+        letter-spacing: -0.03em;
+    }
+    .az-price__fig {
+        margin: 0;
+        font: 400 52px / 0.9 var(--font-display);
+        color: var(--red);
+    }
+    .az-price__fig small {
+        display: block;
+        margin-top: 8px;
+        font: 700 13px / 1 var(--font-mono);
+        color: var(--ink-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .az-price__fig sup {
+        margin-left: 2px;
+        font-size: 0.5em;
+        vertical-align: top;
+    }
+    .az-price__promise {
+        margin: 0;
+        font: 700 17px / 1.3 var(--font-sans);
+    }
+    .az-price__fit {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.4;
+        opacity: 0.85;
+    }
+    .az-price ul {
+        display: grid;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+        list-style: none;
+    }
+    .az-price li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 6px;
+    }
+    .az-price li::before {
+        font: 700 14px / 1.45 var(--font-mono);
+        color: var(--red-ink);
+        content: "+";
+    }
+    .az-price > .az-btn {
+        align-self: flex-start;
+        margin-top: auto;
+    }
+    .az-price--oncall {
+        background: var(--haze);
+    }
+    /* "Konsultasi gratis" is words, not a number: a size down from the price figures. */
+    .az-price--oncall .az-price__fig {
+        font-size: clamp(32px, 8vw, 40px);
+    }
+    .az-price__oncall-head {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+    .az-price--feature {
+        color: var(--paper);
+        background: var(--ink);
+    }
+    .az-price--feature .az-price__track,
+    .az-price--feature .az-price__fig small {
+        color: #b3a891;
+    }
+    .az-price--feature li::before {
+        color: #f07a6b;
+    }
+    .az-price--feature .az-btn {
+        border-color: var(--paper);
+    }
+    @media (min-width: 768px) {
+        .az-price--oncall {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            grid-column: 1 / -1;
+            row-gap: var(--space-3);
+            column-gap: var(--space-6);
+        }
+        .az-price--oncall .az-price__track {
+            grid-column: 1 / -1;
+        }
+        .az-price--oncall > .az-btn {
+            grid-column: 1;
+            justify-self: start;
+        }
+    }
+
+    /* Tracklist, the back of a 2005 CD sleeve. */
+    .az-tracks {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        counter-reset: t;
+        border-top: 2px solid var(--rule);
+    }
+    .az-tracks li {
+        display: grid;
+        grid-template-columns: 44px 1fr auto;
+        gap: 10px;
+        align-items: baseline;
+        padding: 14px 0;
+        counter-increment: t;
+        border-bottom: 1px solid var(--rule);
+    }
+    .az-tracks li::before {
+        font: 700 13px / 1 var(--font-mono);
+        color: var(--red-ink);
+        content: counter(t, decimal-leading-zero);
+    }
+    .az-tracks b {
+        font: 700 17px / 1.2 var(--font-sans);
+    }
+    .az-tracks span {
+        font: 400 12px / 1.2 var(--font-mono);
+        color: var(--ink-muted);
+        text-align: right;
+    }
+
+    /* "Now playing": the row at the reading line (set by the motion module). Stepped, never eased. */
+    .az-tracks li {
+        position: relative;
+        transition:
+            background-color 0.12s steps(2),
+            padding 0.12s steps(2);
+    }
+    .az-tracks li.is-playing {
+        padding-right: var(--space-3);
+        padding-left: var(--space-3);
+        background: var(--haze);
+    }
+    .az-tracks li.is-playing::before {
+        color: var(--red-ink);
+        content: "▶";
+    }
+
+    /* Links: underline prints in two frames. */
+    .az-link {
+        background:
+            linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+        transition: background-size 0.16s steps(2);
+    }
+    [aria-current="page"] .az-link,
+    [aria-current="true"] .az-link,
+    .az-link:hover,
+    .az-link:focus-visible {
+        color: var(--red-ink);
+        background-size: 100% 2px;
+    }
+
+    /* Tags that are links jump like buttons. */
+    a.az-tag {
+        transition:
+            transform 0.12s steps(2),
+            box-shadow 0.12s steps(2),
+            background-color 0.12s steps(2);
+    }
+    a.az-tag:hover {
+        color: #1c1915;
+        background: var(--balloon-gold);
+        box-shadow: var(--shadow-print);
+        transform: translate(-2px, -2px);
+    }
+
+    /* Cards lift off the page on hover, hard shadow, two frames. */
+    .az-price {
+        transition:
+            transform 0.12s steps(2),
+            box-shadow 0.12s steps(2);
+    }
+    .az-price:hover {
+        box-shadow: var(--shadow-print);
+        transform: translate(-3px, -3px);
+    }
+
+    /* SMS thread (2005 phone), for questions and answers. */
+    .az-sms summary::-webkit-details-marker {
+        display: none;
+    }
+    .az-sms summary {
+        transition:
+            transform 0.12s steps(2),
+            box-shadow 0.12s steps(2);
+    }
+    .az-sms summary:hover {
+        box-shadow: var(--shadow-print);
+        transform: translate(-2px, -2px);
+    }
+    .az-sms[open] summary {
+        color: #1c1915;
+        background: var(--balloon-gold);
+    }
+
+    /* Camcorder overlay on hero footage. */
+    .az-rec {
+        font: 700 14px / 1 var(--font-mono);
+        color: #fff;
+        letter-spacing: 0.08em;
+        text-shadow: 0 0 2px rgba(0, 0, 0, 0.45);
+    }
+    .az-rec i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        background: #e0503f;
+        border-radius: 999px;
+    }
+
+    /* "+" list, as on the pricing cards, for deliverables anywhere. */
+    .az-plus {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+    .az-plus li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 6px;
+    }
+    .az-plus li::before {
+        font: 700 14px / 1.5 var(--font-mono);
+        color: var(--red-ink);
+        content: "+";
+    }
+
+    /* Crop marks at poster corners. */
+    .az-crop {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        pointer-events: none;
+    }
+    .az-crop::before,
+    .az-crop::after {
+        position: absolute;
+        content: "";
+        background: var(--rule);
+    }
+    .az-crop::before {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-1px);
+    }
+    .az-crop::after {
+        top: 50%;
+        right: 0;
+        left: 0;
+        height: 2px;
+        transform: translateY(-1px);
+    }
+
+    /* Perforated ticket stub edge. */
+    .az-perforation {
+        height: 12px;
+        background-image: radial-gradient(
+            circle,
+            var(--paper) 5px,
+            transparent 5.5px
+        );
+        background-repeat: repeat-x;
+        background-position: center;
+        background-size: 18px 12px;
+    }
+}
+
+/*
+ * Motion (each app's hero sequence). html.motion is set before first paint only when
+ * the reader allows motion; elements wait hidden for GSAP, and a CSS fallback reveals them anyway.
+ */
+@keyframes az-reveal {
+    to {
+        visibility: visible;
+    }
+}
+@keyframes az-grain {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-6%, 4%);
+    }
+    50% {
+        transform: translate(5%, -3%);
+    }
+    75% {
+        transform: translate(-3%, -6%);
+    }
+    100% {
+        transform: translate(4%, 5%);
+    }
+}
+html.motion [data-motion="wait"] {
+    visibility: hidden;
+    animation: az-reveal 0s 2.5s forwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+    /* Grain at 12fps on the hero photo, like the video frames. */
+    .az-grain--live::after {
+        inset: -10%;
+        animation: az-grain 0.42s steps(5) infinite;
+    }
+}
