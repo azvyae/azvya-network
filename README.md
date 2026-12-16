@@ -13,7 +13,7 @@ The links every azvya.dev product can share, and a header and footer to print th
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.10.0
+bun add github:azvyae/azvya-network#v0.10.1
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).

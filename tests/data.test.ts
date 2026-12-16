@@ -164,6 +164,15 @@ describe("resolving links", () => {
         ]);
         expect(studio?.links.every((l) => l.reload === false)).toBe(true);
         expect(
+            footerLinks({ current: "studio", lang: "en" })
+                .find((g) => g.id === "legal")
+                ?.links.map((l) => l.href),
+        ).toEqual([
+            "/en/privacy-policy",
+            "/en/terms-of-service",
+            "/en/data-processing-agreement",
+        ]);
+        expect(
             footerLinks({ current: "tutoricode", lang: "en" }).map((g) => g.id),
         ).toEqual(["products", "contact"]);
     });
