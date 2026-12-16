@@ -1,6 +1,6 @@
-// The visitor's language, shared by every azvya.dev product. All products live on one host (azvya.dev), so one
-// host-wide cookie carries the choice: picking English on saitobench also means English on the next product.
-// Products that use Paraglide set `cookieName: LOCALE_COOKIE` so its runtime reads and writes the same cookie.
+// The visitor's language. Every product is its own host (studio.azvya.dev, saitobench.azvya.dev, …), and the
+// cookie is set without a Domain, so each site remembers its own choice. The name is the same everywhere:
+// products that use Paraglide set `cookieName: LOCALE_COOKIE` so its runtime reads and writes this cookie.
 
 import { DEFAULT_LANG, type Lang, langs } from "./data.ts";
 
@@ -19,7 +19,7 @@ export function langOfPath(pathname: string): Lang {
     return isLang(first) && first !== DEFAULT_LANG ? first : DEFAULT_LANG;
 }
 
-/** The Set-Cookie / document.cookie value that stores a language for every product. */
+/** The Set-Cookie / document.cookie value that stores a language on the site that sets it. */
 export function localeCookie(lang: Lang): string {
     return `${LOCALE_COOKIE}=${lang}; Path=/; Max-Age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax`;
 }

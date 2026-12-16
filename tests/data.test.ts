@@ -39,12 +39,12 @@ describe("data shape", () => {
         expect([...ids].sort()).toEqual([...productIds].sort());
     });
 
-    test("product paths are unique paths under azvya.dev", () => {
-        const paths = products.map((p) => p.path);
-        expect(new Set(paths).size).toBe(paths.length);
-        for (const path of paths) {
-            expect(path).toMatch(/^\/[a-z0-9-]+\/?$/);
-            expect(new URL(path, ORIGIN).origin).toBe(ORIGIN);
+    test("every product has its own address under azvya.dev, none on azvya.dev itself", () => {
+        const origins = products.map((p) => p.origin);
+        expect(new Set(origins).size).toBe(origins.length);
+        for (const product of products) {
+            expect(product.origin).toBe(`https://${product.id}.azvya.dev`);
+            expect(product.origin).not.toBe(ORIGIN);
         }
     });
 
@@ -52,7 +52,7 @@ describe("data shape", () => {
         expect(products.map((p) => p.name)).toEqual([
             "Dot Dev Studio",
             "Saitobench",
-            "Lean Coding",
+            "Tutoricode",
         ]);
         for (const product of products) {
             expect(product.name).toMatch(/^[A-Z]/);
@@ -86,15 +86,13 @@ describe("data shape", () => {
         for (const text of Object.values(ui)) expect(filled(text)).toBe(true);
     });
 
-    test("each product keeps its legal documents under its own path, the brand under / and /en", () => {
+    test("each product keeps its legal documents as paths on its own address, azvya.dev under / and /en", () => {
         for (const product of products)
             for (const link of product.legal)
-                for (const href of hrefs(link.href))
-                    expect(href).toMatch(
-                        new RegExp(
-                            `^(/en)?${product.path.replace(/\/$/, "")}/`,
-                        ),
-                    );
+                for (const href of hrefs(link.href)) {
+                    expect(href).toMatch(/^\/[a-z]/);
+                    expect(href).not.toContain(product.id);
+                }
         expect(
             products.find((p) => p.id === "studio")?.legal.map((l) => l.id),
         ).toEqual(["privacy", "terms", "dpa"]);
@@ -118,7 +116,7 @@ describe("resolving links", () => {
             for (const link of productLinks({ lang: "id", origin })) {
                 const product = products.find((p) => p.id === link.id);
                 if (product?.status === "live") {
-                    expect(link.href).toBe(`${ORIGIN}${product.path}`);
+                    expect(link.href).toBe(`${product.origin}/`);
                     expect(link.reload).toBe(true);
                 } else expect(link.href).toBeNull();
             }
@@ -160,12 +158,13 @@ describe("resolving links", () => {
             (g) => g.id === "legal",
         );
         expect(studio?.links.map((l) => l.href)).toEqual([
-            "https://azvya.dev/studio/kebijakan-privasi",
-            "https://azvya.dev/studio/syarat-ketentuan",
-            "https://azvya.dev/studio/perjanjian-pemrosesan-data",
+            "/kebijakan-privasi",
+            "/syarat-ketentuan",
+            "/perjanjian-pemrosesan-data",
         ]);
+        expect(studio?.links.every((l) => l.reload === false)).toBe(true);
         expect(
-            footerLinks({ current: "leancoding", lang: "en" }).map((g) => g.id),
+            footerLinks({ current: "tutoricode", lang: "en" }).map((g) => g.id),
         ).toEqual(["products", "contact"]);
     });
 
@@ -183,9 +182,9 @@ describe("resolving links", () => {
         const legal = groups.find((g) => g.id === "legal");
         expect(legal?.links).toEqual([
             expect.objectContaining({
-                href: "https://azvya.dev/en/saitobench/privacy/",
+                href: "/en/privacy/",
                 label: "Privacy Policy",
-                reload: true,
+                reload: false,
             }),
         ]);
         const email = groups.find((g) => g.id === "contact")?.links[0];
@@ -230,17 +229,15 @@ describe("localized products", () => {
                 productLinks({ current, lang }).find(
                     (l) => l.id === "saitobench",
                 )?.href;
-            expect(link("id")).toBe(`${ORIGIN}/saitobench/`);
-            expect(link("en")).toBe(`${ORIGIN}/en/saitobench/`);
+            expect(link("id")).toBe("https://saitobench.azvya.dev/");
+            expect(link("en")).toBe("https://saitobench.azvya.dev/en");
         }
     });
 
     test("localePath leaves Indonesian bare and puts English under /en", () => {
         expect(localePath("/", "id")).toBe("/");
         expect(localePath("/", "en")).toBe("/en");
-        expect(localePath("/studio", "id")).toBe("/studio");
-        expect(localePath("/studio/kalkulator", "en")).toBe(
-            "/en/studio/kalkulator",
-        );
+        expect(localePath("/kalkulator", "id")).toBe("/kalkulator");
+        expect(localePath("/kalkulator", "en")).toBe("/en/kalkulator");
     });
 });
