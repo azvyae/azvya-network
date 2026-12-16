@@ -49,17 +49,26 @@ export const products: readonly Product[] = [
         id: "studio",
         legal: [
             {
-                href: "/kebijakan-privasi",
+                href: {
+                    en: "/en/privacy-policy",
+                    id: "/kebijakan-privasi",
+                },
                 id: "privacy",
                 label: { en: "Privacy Policy", id: "Kebijakan Privasi" },
             },
             {
-                href: "/syarat-ketentuan",
+                href: {
+                    en: "/en/terms-of-service",
+                    id: "/syarat-ketentuan",
+                },
                 id: "terms",
                 label: { en: "Terms of Service", id: "Syarat & Ketentuan" },
             },
             {
-                href: "/perjanjian-pemrosesan-data",
+                href: {
+                    en: "/en/data-processing-agreement",
+                    id: "/perjanjian-pemrosesan-data",
+                },
                 id: "dpa",
                 label: {
                     en: "Data Processing Agreement",
