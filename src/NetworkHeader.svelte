@@ -22,6 +22,7 @@ let {
     menus,
     mobileEnd,
     origin,
+    products = true,
 }: {
     /** The product rendering the header; its link in the azvya.dev menu gets aria-current. */
     current?: ProductId;
@@ -30,15 +31,19 @@ let {
     lang?: Lang;
     /** The product's logo link. */
     logo: Snippet;
-    /** The product's own menus; the azvya.dev menu is appended after them. */
+    /** The product's own menus; the shared Products menu is appended after them unless `products` is false. */
     menus: Menu[];
     /** Extra content at the bottom of the mobile panel, e.g. the language switch. */
     mobileEnd?: Snippet;
     /** See ResolveOptions.origin. */
     origin?: string;
+    /** Whether the shared Products menu ends the list. A product that keeps its header to itself turns it off; the footer still lists them. */
+    products?: boolean;
 } = $props();
 
-const all = $derived([...menus, networkMenu({ current, lang, origin })]);
+const all = $derived(
+    products ? [...menus, networkMenu({ current, lang, origin })] : menus,
+);
 
 let open = $state<string | null>(null);
 let mobileOpen = $state(false);
