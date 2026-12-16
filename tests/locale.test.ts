@@ -8,7 +8,7 @@ import {
 } from "../src/locale.ts";
 
 const req = (headers: Record<string, string>) =>
-    new Request("https://azvya.dev/saitobench/", { headers });
+    new Request("https://saitobench.azvya.dev/", { headers });
 
 describe("shared locale cookie", () => {
     test("is host-wide and long-lived", () => {
@@ -43,9 +43,9 @@ describe("shared locale cookie", () => {
 describe("langOfPath", () => {
     test("/en is English, every other address Indonesian", () => {
         expect(langOfPath("/en")).toBe("en");
-        expect(langOfPath("/en/studio/kalkulator")).toBe("en");
+        expect(langOfPath("/en/kalkulator")).toBe("en");
         expect(langOfPath("/")).toBe("id");
-        expect(langOfPath("/studio")).toBe("id");
+        expect(langOfPath("/kalkulator")).toBe("id");
         expect(langOfPath("/entah")).toBe("id");
     });
 });

@@ -66,8 +66,8 @@ export interface ResolveOptions {
     /** The product rendering the links. */
     current?: ProductId;
     /**
-     * Where azvya.dev pages (home, legal) live, seen from this app. The default, https://azvya.dev, is right for
-     * every product. The azvya.dev app itself passes "" so its own pages stay relative and route client-side.
+     * Where azvya.dev pages (home, its privacy policy) live, seen from this app. The default, https://azvya.dev,
+     * is right for every product. The azvya.dev site itself passes "" so its own pages stay relative.
      */
     origin?: string;
 }
@@ -81,7 +81,7 @@ export function hrefOf(href: string, origin: string = ORIGIN): string {
 export const hrefIn = (href: string | Text, lang: Lang): string =>
     typeof href === "string" ? href : href[lang];
 
-/** The legal documents shown on a product's pages: its own, or Azvya.dev's on the brand pages. */
+/** The legal documents shown on a product's pages: its own, or azvya.dev's on the personal site. */
 export function legalOf(current?: ProductId): readonly Link[] {
     return current
         ? (products.find((p) => p.id === current)?.legal ?? [])
@@ -89,9 +89,8 @@ export function legalOf(current?: ProductId): readonly Link[] {
 }
 
 /**
- * Products always link to the full https://azvya.dev URL: each one is its own app, so even from inside
- * azvya.dev a product is a full page load, never a client-side route. A localized product links to its page in
- * the reader's language: its bare address in Indonesian, /en first in English (localePath).
+ * Every product is its own website, so a product link is always a full URL and a full page load. A localized
+ * product links to its home in the reader's language: / in Indonesian, /en in English (localePath).
  */
 export function productLinks({
     current,
@@ -102,11 +101,7 @@ export function productLinks({
         description: product.description[lang],
         href:
             product.status === "live"
-                ? hrefOf(
-                      product.localized
-                          ? localePath(product.path, lang)
-                          : product.path,
-                  )
+                ? `${product.origin}${product.localized ? localePath("/", lang) : "/"}`
                 : null,
         id: product.id,
         label: product.name,
@@ -153,18 +148,20 @@ export function networkMenu(options: ResolveOptions): Menu {
 }
 
 /**
- * Every network footer group: products, contact, then the legal documents of the product on screen (Azvya.dev's
- * own on the brand pages). A product without legal documents has no legal group.
+ * Every network footer group: products, contact, then the legal documents of the product on screen (azvya.dev's
+ * own on the personal site). A product without legal documents has no legal group.
  */
 export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
     const { current, lang, origin = ORIGIN } = options;
-    const resolve = (link: Link): ResolvedLink => {
+    // A product's legal documents are pages of the product on screen, so they stay relative; azvya.dev's own
+    // sit on azvya.dev.
+    const resolve = (link: Link, base: string = origin): ResolvedLink => {
         const href = hrefIn(link.href, lang);
         return {
-            href: hrefOf(href, origin),
+            href: hrefOf(href, base),
             id: link.id,
             label: link.label[lang],
-            reload: href.startsWith("/") && origin !== "",
+            reload: href.startsWith("/") && base !== "",
             status: "live" as const,
         };
     };
@@ -177,14 +174,16 @@ export function footerLinks(options: ResolveOptions): ResolvedGroup[] {
         },
         ...footerGroups.map((group) => ({
             id: group.id,
-            links: group.links.map(resolve),
+            links: group.links.map((link) => resolve(link)),
             title: group.title[lang],
         })),
         ...(legal.length
             ? [
                   {
                       id: "legal",
-                      links: legal.map(resolve),
+                      links: legal.map((link) =>
+                          resolve(link, current ? "" : origin),
+                      ),
                       title: legalTitle[lang],
                   },
               ]
