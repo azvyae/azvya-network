@@ -13,7 +13,7 @@ The links every azvya.dev product can share, and a header and footer to print th
 Installed from GitHub, pinned to a tag. Nothing is published to npm.
 
 ```sh
-bun add github:azvyae/azvya-network#v0.10.1
+bun add github:azvyae/azvya-network#v0.11.0
 ```
 
 The package ships TypeScript and `.svelte` source; Vite and SvelteKit compile it like your own code (it exports the `svelte` condition, so it is bundled for SSR without config).
@@ -86,7 +86,7 @@ Props shared by both components:
 
 Rules the components apply, so every product behaves the same:
 
-- The header ends its menus with the shared **Products** dropdown (**Produk** in Indonesian): the Azvya.dev home as its card, then every product with its description. Azvya.dev makes several first-party products, so the menu names them as products, never by the domain.
+- The header ends its menus (unless it gets `products={false}`, as on Dot Dev Studio, whose other products sit in the footer only) with the shared **Products** dropdown (**Produk** in Indonesian): the Azvya.dev home as its card, then every product with its description. Azvya.dev makes several first-party products, so the menu names them as products, never by the domain.
 - Names are written as people read them, capitalised: `BRAND` (**Azvya.dev**) and the product names (**Dot Dev Studio**, **Saitobench**, **Tutoricode**), never lowercase.
 - The footer renders the brand column, the product's columns, then **Products**, **Contact** and **Legal**, then a base row starting with `© <year> Azvya.dev`.
 - Dropdowns open on hover for a mouse and on click for touch and keyboard; Escape, a click outside, following a link or going back closes them. Under 62rem the menus fold into the toggle and an accordion panel.
